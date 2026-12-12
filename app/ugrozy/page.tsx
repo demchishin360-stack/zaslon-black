@@ -1,0 +1,60 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { NEXT_WAVE, THREATS } from '@/data/planned'
+import { Container } from '@/components/ui/container'
+import { EntryCard } from '@/components/ui/entry-card'
+import { PageHeader } from '@/components/ui/page-header'
+import { MonoLabel } from '@/components/ui/mono-label'
+
+export const metadata: Metadata = {
+  title: 'Угрозы — как распознать и защититься',
+  description:
+    'Фишинг, стилеры, угон сессии, SIM-swap, доксинг и массовые жалобы: признаки атаки и защитные шаги без инструкций для атакующих.',
+  alternates: { canonical: '/ugrozy' },
+}
+
+export default function ThreatsPage() {
+  return (
+    <>
+      <PageHeader
+        eyebrow="Статьи"
+        title="Угрозы"
+        lead="Как устроена атака — на уровне идеи, чтобы ты узнавал признаки. Без пошаговых инструкций, которые можно применить против человека."
+      />
+
+      <Container className="py-12 md:py-16">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {THREATS.map((threat) => (
+            <EntryCard
+              key={threat.slug}
+              href={`/ugrozy/${threat.slug}`}
+              label={threat.label}
+              title={threat.title}
+              description={threat.description}
+            />
+          ))}
+        </div>
+
+        <div className="mt-16 max-w-[720px] border-t border-line pt-8">
+          <MonoLabel className="mb-4 block">Следующая волна</MonoLabel>
+          <ul className="space-y-2 text-[0.9375rem] leading-relaxed text-text-dim">
+            {NEXT_WAVE.map((title) => (
+              <li key={title}>{title}</li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm text-text-dim">
+            Материалы появятся позже. Ссылки не публикуем заранее, чтобы не
+            вести в пустоту.
+          </p>
+          <p className="mt-8 text-[0.9375rem] leading-relaxed text-text-dim">
+            Пока статей нет целиком, начни с{' '}
+            <Link href="/checklist" className="link-underline">
+              базового чек-листа
+            </Link>{' '}
+            — он закрывает самые частые сценарии.
+          </p>
+        </div>
+      </Container>
+    </>
+  )
+}

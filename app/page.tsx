@@ -1,0 +1,186 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { Button } from '@/components/ui/button'
+import { Container } from '@/components/ui/container'
+import { EntryCard } from '@/components/ui/entry-card'
+import { MonoLabel } from '@/components/ui/mono-label'
+import { SectionHeading } from '@/components/ui/section-heading'
+import { Step } from '@/components/ui/step'
+import { CHECKLISTS } from '@/data/checklists'
+import { THREATS } from '@/data/planned'
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+}
+
+const startSteps = CHECKLISTS[0].items.slice(0, 3)
+
+export default function HomePage() {
+  return (
+    <>
+      <section className="border-b border-line">
+        <Container className="py-16 md:py-24">
+          <MonoLabel>Личная кибербезопасность</MonoLabel>
+          <h1 className="display-1 mt-6 max-w-[860px] text-text">
+            Понятно, что делать, если тебя взломали
+          </h1>
+          <p className="lead-text mt-6 max-w-[620px]">
+            «Заслон» объясняет, как закрыть доступ к почте, деньгам и игровым
+            аккаунтам заранее — и что делать по шагам, если это уже случилось.
+            Без жаргона, без запугивания, без платных обещаний.
+          </p>
+
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <Button href="/chto-delat" size="lg">
+              Со мной уже случилось
+            </Button>
+            <Button href="/checklist" variant="secondary" size="lg">
+              Хочу защититься заранее
+            </Button>
+          </div>
+
+          <p className="mono-label mt-6 text-text-dim">
+            Бесплатно · регистрация не нужна · начинать с почты
+          </p>
+        </Container>
+      </section>
+
+      <section className="border-b border-line">
+        <Container className="py-16 md:py-24">
+          <SectionHeading
+            label="Начать"
+            title="С чего начать за 15 минут"
+            description="Порядок важен: сначала почта, потому что через неё восстанавливают всё остальное."
+            href="/checklist"
+            linkLabel="Весь чек-лист →"
+          />
+
+          <div>
+            {startSteps.map((item, index) => (
+              <Step
+                key={item.id}
+                number={String(index + 1).padStart(2, '0')}
+                title={item.title}
+                meta={
+                  <MonoLabel tone="mute">{item.minutes} мин</MonoLabel>
+                }
+              >
+                {item.note}
+              </Step>
+            ))}
+            <div className="border-t border-line" />
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-b border-line">
+        <Container className="py-16 md:py-24">
+          <SectionHeading
+            label="Угрозы"
+            title="Что чаще всего приводит к угону"
+            description="Шесть статей о том, как распознать атаку и закрыть её последствия."
+            href="/ugrozy"
+            linkLabel="Все статьи →"
+          />
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {THREATS.map((threat) => (
+              <EntryCard
+                key={threat.slug}
+                href={`/ugrozy/${threat.slug}`}
+                label={threat.label}
+                title={threat.title}
+                description={threat.description}
+              />
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-b border-line">
+        <Container className="py-16 md:py-24">
+          <SectionHeading
+            label="Инструменты"
+            title="Проверить, что уже включено"
+            description="Короткая самопроверка на 14 вопросов и словарь терминов — чтобы понимать, о чём вообще речь."
+          />
+
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="border border-line bg-surface p-6">
+              <MonoLabel tone="mute">Проверка</MonoLabel>
+              <h3 className="heading-3 mt-4">
+                Насколько ты защищён — квиз на 3 минуты
+              </h3>
+              <p className="mt-2 text-[0.9375rem] leading-[1.6] text-text-dim">
+                Ответы не уходят с устройства. В конце — три шага, с которых
+                начать.
+              </p>
+              <Button href="/test" variant="secondary" className="mt-6">
+                Пройти проверку
+              </Button>
+            </div>
+
+            <div className="border border-line bg-surface p-6">
+              <MonoLabel tone="mute">Словарь</MonoLabel>
+              <h3 className="heading-3 mt-4">
+                Что такое стилер, 2FA и SIM-swap
+              </h3>
+              <p className="mt-2 text-[0.9375rem] leading-[1.6] text-text-dim">
+                Простые определения без снобизма. Ссылки на статьи, где термин
+                встречается.
+              </p>
+              <Button href="/slovar" variant="secondary" className="mt-6">
+                Открыть словарь
+              </Button>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-b border-line">
+        <Container className="py-16 md:py-24">
+          <SectionHeading label="Обновления" title="Свежие материалы" />
+
+          <p className="max-w-[640px] text-[1.0625rem] leading-[1.65] text-text-dim">
+            Первые статьи — о фишинге, стилерах и угоне сессии — выйдут здесь
+            с датами обновления. Пока начните с чек-листа: он полезен уже
+            сейчас.
+          </p>
+
+          <p className="mt-8">
+            <Link
+              href="/checklist"
+              className="link-underline text-[0.9375rem] text-text-dim"
+            >
+              Открыть базовый чек-лист →
+            </Link>
+          </p>
+        </Container>
+      </section>
+
+      <section>
+        <Container className="py-16 md:py-24">
+          <div className="border-l-2 border-accent bg-surface p-6 md:p-8">
+            <MonoLabel className="text-accent">Доверие</MonoLabel>
+            <p className="mt-4 max-w-[720px] text-xl font-semibold leading-snug tracking-[-0.01em] md:text-2xl">
+              Ни аккаунтов, ни трекеров, ни рекламы. Всё работает в твоём
+              браузере.
+            </p>
+            <p className="mt-3 max-w-[640px] text-[0.9375rem] leading-[1.65] text-text-dim">
+              Прогресс чек-листов хранится только на твоём устройстве. Мы не
+              собираем почту, не просим телефон и не знаем, кто ты.
+            </p>
+            <p className="mt-6">
+              <Link
+                href="/o-proekte"
+                className="link-underline mono-label text-text-dim"
+              >
+                Как устроен проект →
+              </Link>
+            </p>
+          </div>
+        </Container>
+      </section>
+    </>
+  )
+}

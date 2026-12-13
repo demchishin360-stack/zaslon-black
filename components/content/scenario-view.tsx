@@ -34,12 +34,37 @@ export function ScenarioView({ article }: { article: Article }) {
     dateModified: article.updated,
     mainEntityOfPage: canonical,
     author: { '@type': 'Organization', name: SITE_NAME },
-    publisher: { '@type': 'Organization', name: SITE_NAME },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon.svg` },
+    },
+    step: (article.firstActions ?? []).map((action, index) => ({
+      '@type': 'HowToStep',
+      position: index + 1,
+      text: action,
+    })),
+  }
+
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Главная', item: SITE_URL },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: CATEGORY_LABELS[article.category],
+        item: `${SITE_URL}${categoryPath}`,
+      },
+      { '@type': 'ListItem', position: 3, name: article.title, item: canonical },
+    ],
   }
 
   return (
     <article>
       <JsonLd data={articleLd} />
+      <JsonLd data={breadcrumbLd} />
 
       <header className="border-b border-line">
         <Container className="py-8 md:py-12">

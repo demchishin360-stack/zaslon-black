@@ -126,7 +126,7 @@ export function GlossaryView({ terms }: { terms: GlossaryTerm[] }) {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="2FA, стилер, доксинг…"
-              className="h-11 w-full border border-line bg-surface px-3 text-sm text-text placeholder:text-text-mute focus:border-accent focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+              className="h-11 w-full border border-text-mute bg-surface px-3 text-sm text-text placeholder:text-text-dim focus:border-accent focus:outline-none [&::-webkit-search-cancel-button]:hidden"
             />
 
             <nav aria-label="Фильтр по буквам" className="mt-6">

@@ -231,8 +231,10 @@ export function QuizView() {
             <div
               ref={resultRef}
               tabIndex={-1}
+              role="status"
+              aria-live="polite"
               aria-labelledby="quiz-result"
-              className="mt-10 border border-line bg-surface p-6 outline-none md:p-8"
+              className="mt-10 border border-line bg-surface p-6 md:p-8"
             >
               <MonoLabel>Результат</MonoLabel>
 

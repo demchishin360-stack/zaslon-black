@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { getArticle, getArticlesByCategory } from '@/lib/content'
 import { SCENARIOS } from '@/data/planned'
 import { buildArticleMetadata } from '@/lib/article-metadata'
+import { pageMetadata } from '@/lib/metadata'
 import { ScenarioView } from '@/components/content/scenario-view'
 import { Container } from '@/components/ui/container'
 import { PageHeader } from '@/components/ui/page-header'
@@ -40,11 +41,12 @@ export async function generateMetadata({
   const scenario = SCENARIOS.find((item) => item.slug === slug)
   if (!scenario) return {}
 
-  return {
+  return pageMetadata({
     title: `${scenario.title} — что делать`,
     description: scenario.description,
-    alternates: { canonical: `/chto-delat/${scenario.slug}` },
-  }
+    path: `/chto-delat/${scenario.slug}`,
+    noindex: true,
+  })
 }
 
 export default async function ScenarioPage({

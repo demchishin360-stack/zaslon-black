@@ -17,6 +17,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
+  const menuRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!open) return
@@ -25,6 +26,26 @@ export function SiteHeader() {
       if (event.key === 'Escape') {
         setOpen(false)
         triggerRef.current?.focus()
+        return
+      }
+
+      if (event.key !== 'Tab' || !menuRef.current) return
+
+      const focusable = menuRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled])',
+      )
+      if (focusable.length === 0) return
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const current = document.activeElement
+
+      if (event.shiftKey && current === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && current === last) {
+        event.preventDefault()
+        first.focus()
       }
     }
 
@@ -99,6 +120,7 @@ export function SiteHeader() {
       </header>
 
       <div
+        ref={menuRef}
         id="mobile-menu"
         role="dialog"
         aria-modal="true"

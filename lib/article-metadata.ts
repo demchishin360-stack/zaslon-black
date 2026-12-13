@@ -12,6 +12,7 @@ export function buildArticleMetadata(article: Article): Metadata {
     alternates: {
       canonical: path,
       languages: { ru: path, 'x-default': path },
+      types: { 'application/rss+xml': '/rss.xml' },
     },
     openGraph: {
       type: 'article',

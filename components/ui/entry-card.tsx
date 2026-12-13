@@ -8,6 +8,7 @@ export function EntryCard({
   title,
   description,
   meta,
+  headingLevel = 3,
   className,
 }: {
   href: string
@@ -16,8 +17,12 @@ export function EntryCard({
   description: string
   /** справа внизу: время чтения или пометка «скоро» */
   meta?: string
+  /** 2 — если карточки идут сразу после h1, без промежуточного заголовка секции */
+  headingLevel?: 2 | 3
   className?: string
 }) {
+  const Heading = headingLevel === 3 ? 'h3' : 'h2'
+
   return (
     <Link
       href={href}
@@ -27,9 +32,9 @@ export function EntryCard({
       )}
     >
       <MonoLabel tone="dim">{label}</MonoLabel>
-      <h3 className="mt-4 text-xl font-semibold leading-snug tracking-[-0.01em] text-text">
+      <Heading className="mt-4 text-xl font-semibold leading-snug tracking-[-0.01em] text-text">
         {title}
-      </h3>
+      </Heading>
       <p className="mt-2 text-[0.9375rem] leading-[1.6] text-text-dim">
         {description}
       </p>

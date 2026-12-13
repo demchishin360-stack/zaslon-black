@@ -21,7 +21,7 @@ export function Sources({ items }: { items: ArticleSource[] }) {
               <span aria-hidden="true"> ↗</span>
               <span className="sr-only"> (откроется в новой вкладке)</span>
             </a>
-            <span className="block text-text-mute">
+            <span className="block text-text-dim">
               дата обращения: {formatDateRu(source.date)}
             </span>
           </li>

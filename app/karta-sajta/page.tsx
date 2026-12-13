@@ -3,13 +3,13 @@ import Link from 'next/link'
 import { SCENARIOS, THREATS, TOOLS } from '@/data/planned'
 import { Container } from '@/components/ui/container'
 import { PageHeader } from '@/components/ui/page-header'
-import { MonoLabel } from '@/components/ui/mono-label'
+import { pageMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Карта сайта',
   description: 'Все разделы и страницы «Заслона» в одном списке.',
-  alternates: { canonical: '/karta-sajta' },
-}
+  path: '/karta-sajta',
+})
 
 const STATIC_PAGES = [
   { href: '/', label: 'Главная' },
@@ -34,7 +34,7 @@ function LinkList({
 }) {
   return (
     <div>
-      <MonoLabel className="mb-4 block">{title}</MonoLabel>
+      <h2 className="mono-label mb-4 block">{title}</h2>
       <ul className="space-y-2">
         {items.map((item) => (
           <li key={item.href}>

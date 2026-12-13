@@ -34,7 +34,11 @@ export function ArticleView({ article }: { article: Article }) {
     mainEntityOfPage: canonical,
     image: `${canonical}/opengraph-image`,
     author: { '@type': 'Organization', name: SITE_NAME },
-    publisher: { '@type': 'Organization', name: SITE_NAME },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon.svg` },
+    },
     keywords: article.tags.join(', '),
   }
 

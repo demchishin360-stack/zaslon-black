@@ -229,8 +229,14 @@ export function SearchDialog() {
                 onKeyDown={onInputKeyDown}
                 placeholder="2FA, фишинг, Steam…"
                 aria-label="Поиск по сайту"
-                aria-controls="search-results"
-                className="h-14 w-full bg-transparent text-base text-text placeholder:text-text-mute focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+                role="combobox"
+                aria-expanded={results.length > 0}
+                aria-autocomplete="list"
+                aria-controls={results.length > 0 ? 'search-results' : undefined}
+                aria-activedescendant={
+                  results[active] ? `search-result-${active}` : undefined
+                }
+                className="h-14 w-full bg-transparent text-base text-text placeholder:text-text-dim [&::-webkit-search-cancel-button]:hidden"
               />
 
               <button
@@ -248,7 +254,7 @@ export function SearchDialog() {
                 : ''}
             </p>
 
-            <div id="search-results" className="max-h-[60vh] overflow-y-auto">
+            <div className="max-h-[60vh] overflow-y-auto">
               {error ? (
                 <div className="p-5">
                   <p className="text-sm leading-relaxed text-text-dim">
@@ -297,12 +303,17 @@ export function SearchDialog() {
                   </p>
                 </div>
               ) : (
-                <ul>
+                <ul id="search-results" role="listbox" aria-label="Результаты поиска">
                   {results.map(({ entry }, index) => (
-                    <li key={`${entry.href}-${entry.title}`}>
+                    <li
+                      key={`${entry.href}-${entry.title}`}
+                      role="presentation"
+                    >
                       <Link
                         id={`search-result-${index}`}
                         href={entry.href}
+                        role="option"
+                        aria-selected={index === active}
                         onClick={() => closeDialog(false)}
                         onMouseEnter={() => setActive(index)}
                         className={cn(

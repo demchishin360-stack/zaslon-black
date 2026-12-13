@@ -6,6 +6,7 @@ import { Container } from '@/components/ui/container'
 import { PageHeader } from '@/components/ui/page-header'
 import { StatusNote } from '@/components/ui/status-note'
 import { MonoLabel } from '@/components/ui/mono-label'
+import { pageMetadata } from '@/lib/metadata'
 
 type Params = { slug: string }
 
@@ -23,11 +24,12 @@ export async function generateMetadata({
 
   if (!tool) return {}
 
-  return {
+  return pageMetadata({
     title: tool.title,
     description: tool.description,
-    alternates: { canonical: `/instrumenty/${tool.slug}` },
-  }
+    path: `/instrumenty/${tool.slug}`,
+    noindex: true,
+  })
 }
 
 const OUTLINE = [
@@ -54,7 +56,7 @@ export default async function ToolPage({
         eyebrow="Инструмент"
         title={tool.title}
         lead={tool.description}
-        meta={<MonoLabel tone="mute">Разбор · материал готовится</MonoLabel>}
+        meta={<MonoLabel tone="dim">Разбор · материал готовится</MonoLabel>}
       />
 
       <Container className="py-12 md:py-16">

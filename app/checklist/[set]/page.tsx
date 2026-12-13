@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { CHECKLISTS, getChecklist } from '@/data/checklists'
 import { ChecklistView } from '@/components/content/checklist-view'
+import { pageMetadata } from '@/lib/metadata'
 
 type Params = { set: string }
 
@@ -21,11 +22,11 @@ export async function generateMetadata({
 
   if (!item) return {}
 
-  return {
+  return pageMetadata({
     title: `${item.title} — чек-лист`,
     description: item.lead,
-    alternates: { canonical: `/checklist/${item.slug}` },
-  }
+    path: `/checklist/${item.slug}`,
+  })
 }
 
 export default async function ChecklistSetPage({

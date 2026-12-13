@@ -6,13 +6,14 @@ import { Container } from '@/components/ui/container'
 import { EntryCard } from '@/components/ui/entry-card'
 import { PageHeader } from '@/components/ui/page-header'
 import { MonoLabel } from '@/components/ui/mono-label'
+import { pageMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Угрозы — как распознать и защититься',
   description:
     'Фишинг, стилеры, угон сессии, SIM-swap, доксинг и массовые жалобы: признаки атаки и защитные шаги без инструкций для атакующих.',
-  alternates: { canonical: '/ugrozy' },
-}
+  path: '/ugrozy',
+})
 
 export default function ThreatsPage() {
   const published = new Map(
@@ -39,6 +40,7 @@ export default function ThreatsPage() {
                 title={threat.title}
                 description={threat.description}
                 meta={article ? `${article.readingTime} мин` : 'скоро'}
+                headingLevel={2}
               />
             )
           })}

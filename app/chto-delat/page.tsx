@@ -6,13 +6,14 @@ import { Container } from '@/components/ui/container'
 import { EntryCard } from '@/components/ui/entry-card'
 import { PageHeader } from '@/components/ui/page-header'
 import { Callout } from '@/components/ui/callout'
+import { pageMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Что делать, если… — пошаговые планы',
   description:
     'Взломали почту, угнали аккаунт, списали деньги, потерял доступ к 2FA — что делать в первые 10 минут и дальше.',
-  alternates: { canonical: '/chto-delat' },
-}
+  path: '/chto-delat',
+})
 
 export default function IncidentHubPage() {
   const published = new Map(
@@ -42,6 +43,7 @@ export default function IncidentHubPage() {
                 title={scenario.title}
                 description={scenario.description}
                 meta={article ? `${article.readingTime} мин` : 'скоро'}
+                headingLevel={2}
               />
             )
           })}

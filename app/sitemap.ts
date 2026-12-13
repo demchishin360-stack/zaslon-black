@@ -1,7 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { CATEGORY_PATHS, getAllArticles } from '@/lib/content'
 import { CHECKLISTS } from '@/data/checklists'
-import { SCENARIOS, THREATS, TOOLS } from '@/data/planned'
 import { SITE_URL } from '@/lib/site'
 
 const STATIC_PATHS = [
@@ -20,12 +19,6 @@ const STATIC_PATHS = [
   '/karta-sajta',
 ]
 
-const PLANNED_PATHS = [
-  ...SCENARIOS.map((item) => `/chto-delat/${item.slug}`),
-  ...THREATS.map((item) => `/ugrozy/${item.slug}`),
-  ...TOOLS.map((item) => `/instrumenty/${item.slug}`),
-]
-
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries = new Map<string, MetadataRoute.Sitemap[number]>()
 
@@ -34,15 +27,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}${path}`,
       changeFrequency: 'monthly',
       priority: path === '/' ? 1 : 0.7,
-    })
-  }
-
-  for (const path of PLANNED_PATHS) {
-    if (entries.has(path)) continue
-    entries.set(path, {
-      url: `${SITE_URL}${path}`,
-      changeFrequency: 'monthly',
-      priority: 0.6,
     })
   }
 

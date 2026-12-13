@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { getArticle, getArticlesByCategory } from '@/lib/content'
 import { THREATS } from '@/data/planned'
 import { buildArticleMetadata } from '@/lib/article-metadata'
+import { pageMetadata } from '@/lib/metadata'
 import { ArticleView } from '@/components/content/article-view'
 import { Container } from '@/components/ui/container'
 import { PageHeader } from '@/components/ui/page-header'
@@ -41,11 +42,12 @@ export async function generateMetadata({
   const threat = THREATS.find((item) => item.slug === slug)
   if (!threat) return {}
 
-  return {
+  return pageMetadata({
     title: threat.title,
     description: threat.description,
-    alternates: { canonical: `/ugrozy/${threat.slug}` },
-  }
+    path: `/ugrozy/${threat.slug}`,
+    noindex: true,
+  })
 }
 
 export default async function ThreatPage({

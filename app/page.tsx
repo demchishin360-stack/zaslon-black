@@ -13,17 +13,47 @@ import {
   CATEGORY_PATHS,
   getLatestArticles,
 } from '@/lib/content'
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site'
+import { JsonLd } from '@/components/seo/json-ld'
+
+const HOME_TITLE = `${SITE_NAME} — личная кибербезопасность`
 
 export const metadata: Metadata = {
-  alternates: { canonical: '/' },
+  alternates: {
+    canonical: '/',
+    types: { 'application/rss+xml': '/rss.xml' },
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'ru_RU',
+    siteName: SITE_NAME,
+    title: HOME_TITLE,
+    description: SITE_DESCRIPTION,
+    url: '/',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: HOME_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 }
 
 const startSteps = CHECKLISTS[0].items.slice(0, 3)
 const latestArticles = getLatestArticles(3)
 
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_NAME,
+  url: SITE_URL,
+  description: SITE_DESCRIPTION,
+  inLanguage: 'ru',
+}
+
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={websiteLd} />
       <section className="border-b border-line">
         <Container className="py-16 md:py-24">
           <MonoLabel>Личная кибербезопасность</MonoLabel>
@@ -68,7 +98,7 @@ export default function HomePage() {
                 number={String(index + 1).padStart(2, '0')}
                 title={item.title}
                 meta={
-                  <MonoLabel tone="mute">{item.minutes} мин</MonoLabel>
+                  <MonoLabel tone="dim">{item.minutes} мин</MonoLabel>
                 }
               >
                 {item.note}
@@ -113,7 +143,7 @@ export default function HomePage() {
 
           <div className="grid gap-4 md:grid-cols-2">
             <div className="border border-line bg-surface p-6">
-              <MonoLabel tone="mute">Проверка</MonoLabel>
+              <MonoLabel tone="dim">Проверка</MonoLabel>
               <h3 className="heading-3 mt-4">
                 Насколько ты защищён — квиз на 3 минуты
               </h3>
@@ -127,7 +157,7 @@ export default function HomePage() {
             </div>
 
             <div className="border border-line bg-surface p-6">
-              <MonoLabel tone="mute">Словарь</MonoLabel>
+              <MonoLabel tone="dim">Словарь</MonoLabel>
               <h3 className="heading-3 mt-4">
                 Что такое стилер, 2FA и SIM-swap
               </h3>

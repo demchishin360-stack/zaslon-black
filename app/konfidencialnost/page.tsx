@@ -2,13 +2,14 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Container } from '@/components/ui/container'
 import { PageHeader } from '@/components/ui/page-header'
+import { pageMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Политика конфиденциальности',
   description:
     'Что «Заслон» хранит и чего не делает: без аккаунтов, cookies и трекеров. Прогресс чек-листов остаётся в браузере.',
-  alternates: { canonical: '/konfidencialnost' },
-}
+  path: '/konfidencialnost',
+})
 
 export default function PrivacyPage() {
   return (

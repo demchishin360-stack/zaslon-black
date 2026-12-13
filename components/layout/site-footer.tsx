@@ -56,7 +56,7 @@ export function SiteFooter() {
             </span>
             <span
               title="Английская версия появится позже"
-              className="mono-label border border-line px-2 py-1 text-text-mute"
+              className="mono-label border border-line px-2 py-1 text-text-dim"
             >
               Eng · скоро
             </span>

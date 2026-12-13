@@ -3,13 +3,14 @@ import { TOOLS } from '@/data/planned'
 import { Container } from '@/components/ui/container'
 import { EntryCard } from '@/components/ui/entry-card'
 import { PageHeader } from '@/components/ui/page-header'
+import { pageMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Инструменты — разбор по задачам',
   description:
     'Менеджер паролей, 2FA, проверка утечек, приватность, резервные копии и passkeys: что решает, бесплатный вариант и ограничения.',
-  alternates: { canonical: '/instrumenty' },
-}
+  path: '/instrumenty',
+})
 
 export default function ToolsPage() {
   return (
@@ -29,6 +30,7 @@ export default function ToolsPage() {
               label={tool.label}
               title={tool.title}
               description={tool.description}
+              headingLevel={2}
             />
           ))}
         </div>

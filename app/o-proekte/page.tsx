@@ -4,13 +4,14 @@ import { Container } from '@/components/ui/container'
 import { PageHeader } from '@/components/ui/page-header'
 import { MonoLabel } from '@/components/ui/mono-label'
 import { SITE_NAME } from '@/lib/site'
+import { pageMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'О проекте',
   description:
     'Как устроен «Заслон»: редакционные принципы, источники, тёмная тема и почему на сайте нет аккаунтов и трекеров.',
-  alternates: { canonical: '/o-proekte' },
-}
+  path: '/o-proekte',
+})
 
 export default function AboutPage() {
   return (

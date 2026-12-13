@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { getArticle, getArticlesByCategory } from '@/lib/content'
 import { SCENARIOS } from '@/data/planned'
+import { buildArticleMetadata } from '@/lib/article-metadata'
+import { ScenarioView } from '@/components/content/scenario-view'
 import { Container } from '@/components/ui/container'
 import { PageHeader } from '@/components/ui/page-header'
 import { StatusNote } from '@/components/ui/status-note'
@@ -10,8 +13,19 @@ import { MonoLabel } from '@/components/ui/mono-label'
 
 type Params = { slug: string }
 
+const PLAN_OUTLINE = [
+  { number: '01', title: 'Первые 10 минут', text: 'Три действия, которые останавливают потерю доступа и денег.' },
+  { number: '02', title: 'Первый час', text: 'Возврат доступа, проверка сессий, уведомление близких и сервисов.' },
+  { number: '03', title: 'Первый день', text: 'Заявления, обращения в поддержку, фиксация доказательств.' },
+  { number: '04', title: 'Первая неделя', text: 'Как убедиться, что доступ не вернули обратно и данные не всплыли.' },
+]
+
 export function generateStaticParams(): Params[] {
-  return SCENARIOS.map((scenario) => ({ slug: scenario.slug }))
+  const slugs = new Set([
+    ...SCENARIOS.map((item) => item.slug),
+    ...getArticlesByCategory('chto-delat').map((item) => item.slug),
+  ])
+  return [...slugs].map((slug) => ({ slug }))
 }
 
 export async function generateMetadata({
@@ -20,8 +34,10 @@ export async function generateMetadata({
   params: Promise<Params>
 }): Promise<Metadata> {
   const { slug } = await params
-  const scenario = SCENARIOS.find((item) => item.slug === slug)
+  const article = getArticle('chto-delat', slug)
+  if (article) return buildArticleMetadata(article)
 
+  const scenario = SCENARIOS.find((item) => item.slug === slug)
   if (!scenario) return {}
 
   return {
@@ -31,21 +47,16 @@ export async function generateMetadata({
   }
 }
 
-const PLAN_OUTLINE = [
-  { number: '01', title: 'Первые 10 минут', text: 'Три действия, которые останавливают потерю доступа и денег.' },
-  { number: '02', title: 'Первый час', text: 'Возврат доступа, проверка сессий, уведомление близких и сервисов.' },
-  { number: '03', title: 'Первый день', text: 'Заявления, обращения в поддержку, фиксация доказательств.' },
-  { number: '04', title: 'Первая неделя', text: 'Как убедиться, что доступ не вернули обратно и данные не всплыли.' },
-]
-
 export default async function ScenarioPage({
   params,
 }: {
   params: Promise<Params>
 }) {
   const { slug } = await params
-  const scenario = SCENARIOS.find((item) => item.slug === slug)
+  const article = getArticle('chto-delat', slug)
+  if (article) return <ScenarioView article={article} />
 
+  const scenario = SCENARIOS.find((item) => item.slug === slug)
   if (!scenario) notFound()
 
   const others = SCENARIOS.filter((item) => item.slug !== scenario.slug).slice(0, 4)
@@ -56,7 +67,7 @@ export default async function ScenarioPage({
         eyebrow="Что делать, если"
         title={scenario.title}
         lead={scenario.description}
-        meta={<MonoLabel tone="mute">Сценарий · материал готовится</MonoLabel>}
+        meta={<MonoLabel tone="dim">Сценарий · материал готовится</MonoLabel>}
       />
 
       <Container className="py-12 md:py-16">

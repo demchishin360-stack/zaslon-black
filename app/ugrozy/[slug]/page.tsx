@@ -1,34 +1,16 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { getArticle, getArticlesByCategory } from '@/lib/content'
 import { THREATS } from '@/data/planned'
+import { buildArticleMetadata } from '@/lib/article-metadata'
+import { ArticleView } from '@/components/content/article-view'
 import { Container } from '@/components/ui/container'
 import { PageHeader } from '@/components/ui/page-header'
 import { StatusNote } from '@/components/ui/status-note'
 import { MonoLabel } from '@/components/ui/mono-label'
 
 type Params = { slug: string }
-
-export function generateStaticParams(): Params[] {
-  return THREATS.map((threat) => ({ slug: threat.slug }))
-}
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<Params>
-}): Promise<Metadata> {
-  const { slug } = await params
-  const threat = THREATS.find((item) => item.slug === slug)
-
-  if (!threat) return {}
-
-  return {
-    title: threat.title,
-    description: threat.description,
-    alternates: { canonical: `/ugrozy/${threat.slug}` },
-  }
-}
 
 const ARTICLE_OUTLINE = [
   'Почему это важно — один живой пример без запугивания',
@@ -39,14 +21,43 @@ const ARTICLE_OUTLINE = [
   'Если уже случилось — три шага и ссылка на сценарий',
 ]
 
+export function generateStaticParams(): Params[] {
+  const slugs = new Set([
+    ...THREATS.map((item) => item.slug),
+    ...getArticlesByCategory('ugrozy').map((item) => item.slug),
+  ])
+  return [...slugs].map((slug) => ({ slug }))
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Params>
+}): Promise<Metadata> {
+  const { slug } = await params
+  const article = getArticle('ugrozy', slug)
+  if (article) return buildArticleMetadata(article)
+
+  const threat = THREATS.find((item) => item.slug === slug)
+  if (!threat) return {}
+
+  return {
+    title: threat.title,
+    description: threat.description,
+    alternates: { canonical: `/ugrozy/${threat.slug}` },
+  }
+}
+
 export default async function ThreatPage({
   params,
 }: {
   params: Promise<Params>
 }) {
   const { slug } = await params
-  const threat = THREATS.find((item) => item.slug === slug)
+  const article = getArticle('ugrozy', slug)
+  if (article) return <ArticleView article={article} />
 
+  const threat = THREATS.find((item) => item.slug === slug)
   if (!threat) notFound()
 
   return (
@@ -55,7 +66,7 @@ export default async function ThreatPage({
         eyebrow="Угроза"
         title={threat.title}
         lead={threat.description}
-        meta={<MonoLabel tone="mute">Статья · материал готовится</MonoLabel>}
+        meta={<MonoLabel tone="dim">Статья · материал готовится</MonoLabel>}
       />
 
       <Container className="py-12 md:py-16">

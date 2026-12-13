@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { getArticlesByCategory } from '@/lib/content'
 import { SCENARIOS } from '@/data/planned'
 import { Container } from '@/components/ui/container'
 import { EntryCard } from '@/components/ui/entry-card'
@@ -14,6 +15,13 @@ export const metadata: Metadata = {
 }
 
 export default function IncidentHubPage() {
+  const published = new Map(
+    getArticlesByCategory('chto-delat').map((article) => [
+      article.slug,
+      article,
+    ]),
+  )
+
   return (
     <>
       <PageHeader
@@ -24,15 +32,19 @@ export default function IncidentHubPage() {
 
       <Container className="py-12 md:py-16">
         <div className="grid gap-4 sm:grid-cols-2">
-          {SCENARIOS.map((scenario) => (
-            <EntryCard
-              key={scenario.slug}
-              href={`/chto-delat/${scenario.slug}`}
-              label={scenario.label}
-              title={scenario.title}
-              description={scenario.description}
-            />
-          ))}
+          {SCENARIOS.map((scenario) => {
+            const article = published.get(scenario.slug)
+            return (
+              <EntryCard
+                key={scenario.slug}
+                href={`/chto-delat/${scenario.slug}`}
+                label={scenario.label}
+                title={scenario.title}
+                description={scenario.description}
+                meta={article ? `${article.readingTime} мин` : 'скоро'}
+              />
+            )
+          })}
         </div>
 
         <div className="mt-10 max-w-[720px]">

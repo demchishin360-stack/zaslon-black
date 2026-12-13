@@ -7,12 +7,15 @@ export function EntryCard({
   label,
   title,
   description,
+  meta,
   className,
 }: {
   href: string
   label: string
   title: string
   description: string
+  /** справа внизу: время чтения или пометка «скоро» */
+  meta?: string
   className?: string
 }) {
   return (
@@ -30,11 +33,14 @@ export function EntryCard({
       <p className="mt-2 text-[0.9375rem] leading-[1.6] text-text-dim">
         {description}
       </p>
-      <span
-        aria-hidden="true"
-        className="mono-label mt-6 text-text-mute transition-colors group-hover:text-accent"
-      >
-        →
+      <span className="mono-label mt-6 flex items-center justify-between gap-3 text-text-dim">
+        <span
+          aria-hidden="true"
+          className="text-text-mute transition-colors group-hover:text-accent"
+        >
+          →
+        </span>
+        {meta ? <span>{meta}</span> : null}
       </span>
     </Link>
   )

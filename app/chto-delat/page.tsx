@@ -50,7 +50,7 @@ export default function IncidentHubPage() {
         </div>
 
         <div className="mt-10 max-w-[720px]">
-          <Callout variant="danger" label="Если не знаешь, с чего начать">
+          <Callout variant="neutral" label="Если не знаешь, с чего начать">
             <p>
               Сначала закрой почту: через неё восстанавливают остальные
               аккаунты. Если доступа к почте нет — переходи к сценарию

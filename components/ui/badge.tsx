@@ -12,10 +12,10 @@ export function Badge({
 }) {
   const variants = {
     default: 'border-line text-text-dim',
-    accent: 'border-accent/60 text-accent',
-    danger: 'border-danger/60 text-danger',
-    warn: 'border-warn/60 text-warn',
-    ok: 'border-ok/60 text-ok',
+    accent: 'border-line text-text',
+    danger: 'border-line text-text-dim',
+    warn: 'border-line text-text-dim',
+    ok: 'border-line text-text-dim',
   } as const
 
   return (

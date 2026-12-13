@@ -9,10 +9,8 @@ const base =
   'inline-flex items-center justify-center gap-2 text-center font-semibold transition-colors duration-150 rounded-full disabled:cursor-not-allowed disabled:opacity-50'
 
 const variants: Record<Variant, string> = {
-  primary:
-    'bg-accent text-[#060606] hover:bg-accent-dim active:bg-accent-dim',
-  secondary:
-    'border border-text-mute bg-transparent text-text hover:border-text-mute',
+  primary: 'bg-text text-bg hover:bg-surface-2',
+  secondary: 'border border-line bg-transparent text-text hover:border-text-mute',
 }
 
 const sizes: Record<Size, string> = {

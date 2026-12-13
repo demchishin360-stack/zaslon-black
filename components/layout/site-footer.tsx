@@ -13,7 +13,6 @@ export function SiteFooter() {
               <span className="mono-label text-sm font-medium tracking-[0.14em] text-text">
                 ЗАСЛОН
               </span>
-              <span aria-hidden="true" className="h-1.5 w-1.5 bg-accent" />
             </div>
             <p className="mt-3 text-sm leading-relaxed text-text-dim">
               Личная кибербезопасность: как защититься заранее и что делать,

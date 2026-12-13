@@ -165,11 +165,11 @@ export function QuizView() {
                           <label
                             key={option.value}
                           className={cn(
-                            'flex cursor-pointer items-center gap-2 rounded-[var(--radius-ui)] border px-4 py-2 text-sm transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent',
-                              active
-                                ? 'border-accent bg-accent/10 text-text'
-                                : 'border-line text-text-dim hover:border-text-mute hover:text-text',
-                            )}
+                            'flex cursor-pointer items-center gap-2 rounded-[var(--radius-ui)] border px-4 py-2 text-sm transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-text-mute',
+                            active
+                              ? 'border-text bg-surface-2 text-text'
+                              : 'border-line text-text-dim hover:border-text-mute hover:text-text',
+                          )}
                           >
                             <input
                               type="radio"
@@ -182,9 +182,9 @@ export function QuizView() {
                             <span
                               aria-hidden="true"
                               className={cn(
-                                'h-2 w-2 border',
+                                'h-2 w-2 border rounded-full',
                                 active
-                                  ? 'border-accent bg-accent'
+                                  ? 'border-text bg-text'
                                   : 'border-text-mute bg-transparent',
                               )}
                             />
@@ -202,10 +202,10 @@ export function QuizView() {
               <button
                 type="submit"
                 disabled={!allAnswered}
-              className={cn(
-                'inline-flex min-h-11 items-center justify-center rounded-[var(--radius-ui)] bg-accent px-6 py-3 text-sm font-semibold text-bg transition-colors',
+                className={cn(
+                  'inline-flex min-h-11 items-center justify-center rounded-[var(--radius-ui)] bg-text px-6 py-3 text-sm font-semibold text-bg transition-colors',
                   allAnswered
-                    ? 'hover:bg-accent-dim'
+                    ? 'hover:bg-surface-2'
                     : 'cursor-not-allowed opacity-40',
                 )}
               >
@@ -219,7 +219,7 @@ export function QuizView() {
             </div>
 
             {mounted && !storageOk ? (
-              <p className="mt-4 border-l-2 border-warn pl-3 text-sm leading-relaxed text-text-dim">
+              <p className="mt-4 border-l-2 border-line pl-3 text-sm leading-relaxed text-text-dim">
                 Браузер не разрешает сохранять данные (например, в приватном
                 режиме). Проверка работает, но отметка о прохождении не
                 сохранится.
@@ -239,7 +239,7 @@ export function QuizView() {
               <MonoLabel>Результат</MonoLabel>
 
               <p className="mt-3 flex items-end gap-2">
-                <span className="display-2 text-accent">{result.percent}</span>
+                <span className="display-2 text-text">{result.percent}</span>
                 <span className="mono-label pb-2 text-text-dim">из 100</span>
               </p>
 

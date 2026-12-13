@@ -41,7 +41,7 @@ export function ChecklistView({ set }: { set: ChecklistSet }) {
           <div className="flex flex-wrap items-center gap-2">
             <Badge>{total} пунктов</Badge>
             <Badge>1–15 минут на пункт</Badge>
-            <Badge variant="accent">Бесплатно</Badge>
+            <Badge variant="default">Бесплатно</Badge>
           </div>
         }
       />
@@ -68,7 +68,7 @@ export function ChecklistView({ set }: { set: ChecklistSet }) {
                       className={cn(
                         'flex items-baseline justify-between gap-3 border-l-2 py-2 pl-3 text-[0.9375rem] transition-colors',
                         active
-                          ? 'border-accent text-text'
+                          ? 'border-line text-text'
                           : 'border-line text-text-dim hover:border-text-mute hover:text-text',
                       )}
                     >
@@ -107,7 +107,7 @@ export function ChecklistView({ set }: { set: ChecklistSet }) {
                 className="mt-3 h-1 w-full bg-line"
               >
                 <div
-                  className="h-full bg-accent transition-[width] duration-150"
+                  className="h-full bg-text-mute transition-[width] duration-150"
                   style={{ width: `${percent}%` }}
                 />
               </div>
@@ -126,7 +126,7 @@ export function ChecklistView({ set }: { set: ChecklistSet }) {
                         <button
                           type="button"
                           onClick={handleReset}
-                          className="mono-label rounded-[var(--radius-ui)] border border-danger px-2 py-1 text-danger transition-colors hover:bg-danger hover:text-bg"
+                          className="mono-label rounded-[var(--radius-ui)] border border-line px-2 py-1 text-text transition-colors hover:bg-surface-2 hover:text-text"
                         >
                           Точно сбросить
                         </button>
@@ -152,7 +152,7 @@ export function ChecklistView({ set }: { set: ChecklistSet }) {
               </div>
 
               {!persisted ? (
-                <p className="mt-4 border-l-2 border-warn pl-3 text-sm leading-relaxed text-text-dim">
+                <p className="mt-4 border-l-2 border-line pl-3 text-sm leading-relaxed text-text-dim">
                   Браузер не разрешает сохранять данные (например, в приватном
                   режиме). Отметки работают, но пропадут после перезагрузки.
                 </p>
@@ -178,9 +178,9 @@ export function ChecklistView({ set }: { set: ChecklistSet }) {
                       <span
                         aria-hidden="true"
                         className={cn(
-                          'mt-0.5 grid h-4 w-4 shrink-0 place-items-center border transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent',
+                           'mt-0.5 grid h-4 w-4 shrink-0 place-items-center border transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-text-mute',
                           checked
-                            ? 'border-accent bg-accent'
+                            ? 'border-text bg-text'
                             : 'border-text-mute bg-transparent',
                         )}
                       >

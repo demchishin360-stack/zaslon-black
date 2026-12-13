@@ -105,7 +105,7 @@ export default async function ScenarioPage({
           </div>
 
           <Callout
-            variant="danger"
+            variant="neutral"
             label="Чего не делать · общие правила"
             className="mt-10"
           >

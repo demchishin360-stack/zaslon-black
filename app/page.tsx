@@ -203,8 +203,8 @@ export default function HomePage() {
 
       <section>
         <Container className="py-16 md:py-24">
-          <div className="border-l-2 border-accent bg-surface p-6 md:p-8">
-            <MonoLabel className="text-accent">Доверие</MonoLabel>
+          <div className="border border-line bg-surface p-6 md:p-8">
+            <MonoLabel className="text-text">Доверие</MonoLabel>
             <p className="mt-4 max-w-[720px] text-xl font-semibold leading-snug tracking-[-0.01em] md:text-2xl">
               Ни аккаунтов, ни трекеров, ни рекламы. Всё работает в твоём
               браузере.

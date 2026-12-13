@@ -41,7 +41,7 @@ export function EntryCard({
       <span className="mono-label mt-6 flex items-center justify-between gap-3 text-text-dim">
         <span
           aria-hidden="true"
-          className="text-text-mute transition-colors group-hover:text-accent"
+          className="text-text-mute transition-colors group-hover:text-text-dim"
         >
           →
         </span>

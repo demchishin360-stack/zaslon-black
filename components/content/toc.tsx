@@ -13,7 +13,7 @@ export function Toc({ items }: { items: TocItem[] }) {
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
-                className={`block border-l border-transparent py-1 text-sm leading-snug text-text-dim transition-colors hover:border-accent hover:text-text ${
+                className={`block border-l border-transparent py-1 text-sm leading-snug text-text-dim transition-colors hover:border-text-mute hover:text-text ${
                   item.level === 3 ? 'pl-6' : 'pl-4'
                 }`}
               >

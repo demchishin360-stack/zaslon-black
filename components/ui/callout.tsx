@@ -4,8 +4,8 @@ import { cn } from '@/lib/cn'
 type Variant = 'note' | 'danger' | 'neutral'
 
 const variants: Record<Variant, { box: string; label: string }> = {
-  note: { box: 'border-l-2 border-accent bg-surface', label: 'text-accent' },
-  danger: { box: 'border-l-2 border-danger bg-surface', label: 'text-danger' },
+  note: { box: 'border-l-2 border-line bg-surface', label: 'text-text' },
+  danger: { box: 'border-l-2 border-line bg-surface', label: 'text-text-dim' },
   neutral: { box: 'border-l-2 border-line bg-surface', label: 'text-text-dim' },
 }
 

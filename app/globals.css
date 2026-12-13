@@ -9,11 +9,11 @@
   --color-text: #ededed;
   --color-text-dim: #9a9a9a;
   --color-text-mute: #6b6b6b;
-  --color-accent: #d8ff3e;
-  --color-accent-dim: #c3e637;
-  --color-danger: #ff5c5c;
-  --color-warn: #ffc857;
-  --color-ok: #6ee7a8;
+  --color-accent: #ededed;
+  --color-accent-dim: #c9c9c9;
+  --color-danger: #9a9a9a;
+  --color-warn: #9a9a9a;
+  --color-ok: #9a9a9a;
 
   --font-sans:
     var(--font-inter-cyr), var(--font-inter-lat), 'Helvetica Neue', Arial,
@@ -51,12 +51,12 @@
   }
 
   ::selection {
-    background-color: var(--color-accent);
-    color: #060606;
+    background-color: var(--color-surface-2);
+    color: var(--color-text);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 1px solid var(--color-text-mute);
     outline-offset: 2px;
   }
 
@@ -136,8 +136,8 @@
   }
 
   .link-underline:hover {
-    color: var(--color-accent);
-    text-decoration-color: var(--color-accent);
+    color: var(--color-text);
+    text-decoration-color: var(--color-text-dim);
   }
 
   /* Текстовая колонка статей: 720px, выравнивание влево */
@@ -213,8 +213,8 @@
   }
 
   .prose-zaslon a:hover {
-    color: var(--color-accent);
-    text-decoration-color: var(--color-accent);
+    color: var(--color-text);
+    text-decoration-color: var(--color-text-dim);
   }
 
   .prose-zaslon strong {
@@ -222,7 +222,7 @@
   }
 
   .prose-zaslon blockquote {
-    border-left: 2px solid var(--color-accent);
+    border-left: 2px solid var(--color-line);
     background-color: var(--color-surface);
     padding: 1.5rem;
   }

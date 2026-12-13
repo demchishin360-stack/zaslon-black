@@ -126,7 +126,7 @@ export function GlossaryView({ terms }: { terms: GlossaryTerm[] }) {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="2FA, стилер, доксинг…"
-              className="h-11 w-full rounded-[var(--radius-ui)] border border-text-mute bg-surface px-3 text-sm text-text placeholder:text-text-dim focus:border-accent focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+              className="h-11 w-full rounded-[var(--radius-ui)] border border-text-mute bg-surface px-3 text-sm text-text placeholder:text-text-dim focus:border-text-mute focus:outline-none [&::-webkit-search-cancel-button]:hidden"
             />
 
             <nav aria-label="Фильтр по буквам" className="mt-6">
@@ -138,11 +138,11 @@ export function GlossaryView({ terms }: { terms: GlossaryTerm[] }) {
                   type="button"
                   onClick={() => setLetter(null)}
                   aria-pressed={letter === null}
-                  className={
-                    letter === null
-                      ? 'mono-label flex h-9 min-w-9 items-center justify-center rounded-[var(--radius-ui)] border border-accent px-2 text-accent'
-                      : 'mono-label flex h-9 min-w-9 items-center justify-center rounded-[var(--radius-ui)] border border-line px-2 text-text-dim transition-colors hover:border-text-mute hover:text-text'
-                  }
+                className={
+                  letter === null
+                    ? 'mono-label flex h-9 min-w-9 items-center justify-center rounded-[var(--radius-ui)] border border-line px-2 text-text'
+                    : 'mono-label flex h-9 min-w-9 items-center justify-center rounded-[var(--radius-ui)] border border-line px-2 text-text-dim transition-colors hover:border-text-mute hover:text-text'
+                }
                 >
                   Все
                 </button>
@@ -155,7 +155,7 @@ export function GlossaryView({ terms }: { terms: GlossaryTerm[] }) {
                     aria-label={`Термины на букву ${item}`}
                     className={
                       letter === item
-                    ? 'flex h-9 min-w-9 items-center justify-center rounded-[var(--radius-ui)] border border-accent px-2 text-sm text-accent'
+                    ? 'flex h-9 min-w-9 items-center justify-center rounded-[var(--radius-ui)] border border-line px-2 text-sm text-text'
                     : 'flex h-9 min-w-9 items-center justify-center rounded-[var(--radius-ui)] border border-line px-2 text-sm text-text-dim transition-colors hover:border-text-mute hover:text-text'
                     }
                   >
@@ -194,7 +194,7 @@ export function GlossaryView({ terms }: { terms: GlossaryTerm[] }) {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="mono-label mt-4 rounded-[var(--radius-ui)] border border-line px-3 py-2 text-text transition-colors hover:border-text-mute"
+                  className="mono-label mt-4 rounded-[var(--radius-ui)] border border-line px-3 py-2 text-text transition-colors hover:bg-surface-2"
                 >
                   Показать весь словарь
                 </button>
@@ -228,7 +228,7 @@ export function GlossaryView({ terms }: { terms: GlossaryTerm[] }) {
                           <a
                             href={`#${term.slug}`}
                             aria-label={`Ссылка на термин «${term.term}»`}
-                            className="mono-label text-text-dim transition-colors hover:text-accent"
+                            className="mono-label text-text-dim transition-colors hover:text-text"
                           >
                             #
                           </a>
@@ -241,7 +241,7 @@ export function GlossaryView({ terms }: { terms: GlossaryTerm[] }) {
                             </span>
                             {term.plain}
                           </p>
-                          <p className="border-l-2 border-line py-1 pl-4">
+                          <p className="border-t border-line py-1 pl-4">
                             <span className="mono-label mr-2 text-text-dim">
                               Пример:
                             </span>

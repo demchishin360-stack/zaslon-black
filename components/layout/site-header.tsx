@@ -72,7 +72,6 @@ export function SiteHeader() {
             <span className="mono-label text-sm font-medium tracking-[0.14em] text-text">
               ЗАСЛОН
             </span>
-            <span aria-hidden="true" className="h-1.5 w-1.5 bg-accent" />
           </Link>
 
           <nav aria-label="Основная навигация" className="hidden lg:block">
@@ -88,7 +87,7 @@ export function SiteHeader() {
                         'relative inline-block py-2 text-[0.9375rem] transition-colors hover:text-text',
                         active ? 'text-text' : 'text-text-dim',
                         active &&
-                          'after:absolute after:inset-x-0 after:-bottom-[9px] after:h-px after:bg-accent',
+                          'after:absolute after:inset-x-0 after:-bottom-[9px] after:h-px after:bg-text-mute',
                       )}
                     >
                       {item.label}
@@ -169,7 +168,7 @@ export function SiteHeader() {
                       <span
                         className={cn(
                           'text-2xl font-semibold tracking-[-0.02em]',
-                          active ? 'text-accent' : 'text-text',
+                          active ? 'text-text' : 'text-text-dim',
                         )}
                       >
                         {item.label}

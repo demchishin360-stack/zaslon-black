@@ -164,8 +164,8 @@ export function QuizView() {
                         return (
                           <label
                             key={option.value}
-                            className={cn(
-                              'flex cursor-pointer items-center gap-2 border px-4 py-2 text-sm transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent',
+                          className={cn(
+                            'flex cursor-pointer items-center gap-2 rounded-[var(--radius-ui)] border px-4 py-2 text-sm transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent',
                               active
                                 ? 'border-accent bg-accent/10 text-text'
                                 : 'border-line text-text-dim hover:border-text-mute hover:text-text',
@@ -202,8 +202,8 @@ export function QuizView() {
               <button
                 type="submit"
                 disabled={!allAnswered}
-                className={cn(
-                  'inline-flex min-h-11 items-center justify-center bg-accent px-6 py-3 text-sm font-semibold text-bg transition-colors',
+              className={cn(
+                'inline-flex min-h-11 items-center justify-center rounded-[var(--radius-ui)] bg-accent px-6 py-3 text-sm font-semibold text-bg transition-colors',
                   allAnswered
                     ? 'hover:bg-accent-dim'
                     : 'cursor-not-allowed opacity-40',
@@ -234,7 +234,7 @@ export function QuizView() {
               role="status"
               aria-live="polite"
               aria-labelledby="quiz-result"
-              className="mt-10 border border-line bg-surface p-6 md:p-8"
+              className="mt-10 rounded-[var(--radius-ui)] border border-line bg-surface p-6 md:p-8"
             >
               <MonoLabel>Результат</MonoLabel>
 
@@ -289,7 +289,7 @@ export function QuizView() {
                 <button
                   type="button"
                   onClick={restart}
-                  className="mono-label border border-line px-4 py-2 text-text transition-colors hover:border-text-mute"
+                  className="mono-label rounded-[var(--radius-ui)] border border-line px-4 py-2 text-text transition-colors hover:border-text-mute"
                 >
                   Пройти заново
                 </button>

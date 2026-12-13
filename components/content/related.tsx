@@ -50,7 +50,7 @@ export function RelatedLinks({
 
 export function Disclaimers() {
   return (
-    <div className="mt-12 border-l-2 border-line bg-surface px-5 py-4">
+    <div className="mt-12 rounded-[var(--radius-ui)] border-l-2 border-line bg-surface px-5 py-4">
       <MonoLabel className="mb-3 block">Важно</MonoLabel>
       <ul className="space-y-2 text-sm leading-relaxed text-text-dim">
         <li>

@@ -98,7 +98,7 @@ export function ScenarioView({ article }: { article: Article }) {
             {article.firstActions && article.firstActions.length > 0 ? (
               <section
                 aria-labelledby="first-actions"
-                className="border-l-2 border-accent bg-surface p-6 md:p-8"
+                className="rounded-[var(--radius-ui)] border-l-2 border-accent bg-surface p-6 md:p-8"
               >
                 <h2 id="first-actions" className="mono-label text-accent">
                   Стоп. Дыши. Вот что сделать в первые 10 минут

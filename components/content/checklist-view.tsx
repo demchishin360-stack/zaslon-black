@@ -86,7 +86,7 @@ export function ChecklistView({ set }: { set: ChecklistSet }) {
           <div>
             <section
               aria-label="Прогресс чек-листа"
-              className="border border-line bg-surface p-5"
+              className="rounded-[var(--radius-ui)] border border-line bg-surface p-5"
             >
               <div className="flex items-baseline justify-between gap-4">
                 <MonoLabel>Отмечено</MonoLabel>
@@ -126,24 +126,24 @@ export function ChecklistView({ set }: { set: ChecklistSet }) {
                         <button
                           type="button"
                           onClick={handleReset}
-                          className="mono-label border border-danger px-2 py-1 text-danger transition-colors hover:bg-danger hover:text-bg"
+                          className="mono-label rounded-[var(--radius-ui)] border border-danger px-2 py-1 text-danger transition-colors hover:bg-danger hover:text-bg"
                         >
                           Точно сбросить
                         </button>
                         <button
                           type="button"
                           onClick={() => setConfirmReset(false)}
-                          className="mono-label text-text-dim transition-colors hover:text-text"
+                          className="mono-label rounded-[var(--radius-ui)] border border-line px-2 py-1 text-text-dim transition-colors hover:border-text-mute hover:text-text"
                         >
                           Отмена
                         </button>
                       </>
                     ) : (
                       <button
-                        type="button"
-                        onClick={() => setConfirmReset(true)}
-                        className="mono-label text-text-dim transition-colors hover:text-text"
-                      >
+                          type="button"
+                          onClick={() => setConfirmReset(true)}
+                          className="mono-label rounded-[var(--radius-ui)] border border-line px-2 py-1 text-text-dim transition-colors hover:border-text-mute hover:text-text"
+                        >
                         Сбросить
                       </button>
                     )}

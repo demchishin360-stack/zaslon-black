@@ -126,7 +126,7 @@ export function GlossaryView({ terms }: { terms: GlossaryTerm[] }) {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="2FA, стилер, доксинг…"
-              className="h-11 w-full border border-text-mute bg-surface px-3 text-sm text-text placeholder:text-text-dim focus:border-accent focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+              className="h-11 w-full rounded-[var(--radius-ui)] border border-text-mute bg-surface px-3 text-sm text-text placeholder:text-text-dim focus:border-accent focus:outline-none [&::-webkit-search-cancel-button]:hidden"
             />
 
             <nav aria-label="Фильтр по буквам" className="mt-6">
@@ -140,8 +140,8 @@ export function GlossaryView({ terms }: { terms: GlossaryTerm[] }) {
                   aria-pressed={letter === null}
                   className={
                     letter === null
-                      ? 'mono-label flex h-9 min-w-9 items-center justify-center border border-accent px-2 text-accent'
-                      : 'mono-label flex h-9 min-w-9 items-center justify-center border border-line px-2 text-text-dim transition-colors hover:border-text-mute hover:text-text'
+                      ? 'mono-label flex h-9 min-w-9 items-center justify-center rounded-[var(--radius-ui)] border border-accent px-2 text-accent'
+                      : 'mono-label flex h-9 min-w-9 items-center justify-center rounded-[var(--radius-ui)] border border-line px-2 text-text-dim transition-colors hover:border-text-mute hover:text-text'
                   }
                 >
                   Все
@@ -155,8 +155,8 @@ export function GlossaryView({ terms }: { terms: GlossaryTerm[] }) {
                     aria-label={`Термины на букву ${item}`}
                     className={
                       letter === item
-                        ? 'flex h-9 min-w-9 items-center justify-center border border-accent px-2 text-sm text-accent'
-                        : 'flex h-9 min-w-9 items-center justify-center border border-line px-2 text-sm text-text-dim transition-colors hover:border-text-mute hover:text-text'
+                    ? 'flex h-9 min-w-9 items-center justify-center rounded-[var(--radius-ui)] border border-accent px-2 text-sm text-accent'
+                    : 'flex h-9 min-w-9 items-center justify-center rounded-[var(--radius-ui)] border border-line px-2 text-sm text-text-dim transition-colors hover:border-text-mute hover:text-text'
                     }
                   >
                     {item}
@@ -182,7 +182,7 @@ export function GlossaryView({ terms }: { terms: GlossaryTerm[] }) {
 
           <div>
             {groups.length === 0 ? (
-              <div className="border border-line bg-surface p-6">
+              <div className="rounded-[var(--radius-ui)] border border-line bg-surface p-6">
                 <p className="text-[0.9375rem] leading-relaxed text-text-dim">
                   Такого термина пока нет. Попробуй другое слово или букву —
                   или предложи термин через{' '}
@@ -194,7 +194,7 @@ export function GlossaryView({ terms }: { terms: GlossaryTerm[] }) {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="mono-label mt-4 border border-line px-3 py-2 text-text transition-colors hover:border-text-mute"
+                  className="mono-label mt-4 rounded-[var(--radius-ui)] border border-line px-3 py-2 text-text transition-colors hover:border-text-mute"
                 >
                   Показать весь словарь
                 </button>

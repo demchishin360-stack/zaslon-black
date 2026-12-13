@@ -66,7 +66,7 @@ export function ScenarioView({ article }: { article: Article }) {
       <JsonLd data={articleLd} />
       <JsonLd data={breadcrumbLd} />
 
-      <header className="border-b border-line">
+      <header className="rounded-[var(--radius-ui)] border-b border-line">
         <Container className="py-8 md:py-12">
           <Breadcrumbs
             items={[
@@ -125,7 +125,7 @@ export function ScenarioView({ article }: { article: Article }) {
               <Mdx source={article.content} />
             </div>
 
-            <div className="mt-10 border-t border-line pt-4">
+            <div className="mt-10 rounded-[var(--radius-ui)] border-t border-line pt-4">
               <p className="mono-label text-text-dim">
                 Обновлено: {formatDateShort(article.updated)}
               </p>

@@ -16,7 +16,7 @@ export function PageHeader({
   meta?: ReactNode
 }) {
   return (
-    <header className="border-b border-line">
+    <header className="rounded-[var(--radius-ui)] border-b border-line">
       <Container className="py-12 md:py-16">
         {eyebrow ? <MonoLabel>{eyebrow}</MonoLabel> : null}
         <h1 className="display-1 mt-4 max-w-[900px] text-text">{title}</h1>

@@ -17,13 +17,13 @@ export function RelatedLinks({
   if (items.length === 0) return null
 
   return (
-    <section aria-labelledby="related" className="mt-12 border-t border-line pt-8">
+    <section aria-labelledby="related" className="mt-12 rounded-[var(--radius-ui)] border-t border-line pt-8">
       <h2 id="related" className="mono-label text-text-dim">
         {title}
       </h2>
       <ul className="mt-4">
         {items.map((item) => (
-          <li key={item.href} className="border-b border-line">
+          <li key={item.href} className="rounded-[var(--radius-ui)] border-b border-line">
             <Link
               href={item.href}
               className="group flex items-baseline justify-between gap-4 py-4"

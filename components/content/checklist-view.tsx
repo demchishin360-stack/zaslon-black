@@ -159,14 +159,14 @@ export function ChecklistView({ set }: { set: ChecklistSet }) {
               ) : null}
             </section>
 
-            <ol className="mt-8 border-t border-line">
+            <ol className="mt-8 rounded-[var(--radius-ui)] border-t border-line">
               {set.items.map((item) => {
                 const checked = doneSet.has(item.id)
                 return (
                   <li
                     key={item.id}
                     id={item.id}
-                    className="scroll-mt-24 border-b border-line"
+                    className="scroll-mt-24 rounded-[var(--radius-ui)] border-b border-line"
                   >
                     <label className="flex cursor-pointer items-start gap-4 py-4">
                       <input

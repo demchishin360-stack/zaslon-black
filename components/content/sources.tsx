@@ -4,7 +4,7 @@ import { MonoLabel } from '@/components/ui/mono-label'
 
 export function Sources({ items }: { items: ArticleSource[] }) {
   return (
-    <section aria-labelledby="sources" className="mt-16 border-t border-line pt-8">
+    <section aria-labelledby="sources" className="mt-16 rounded-[var(--radius-ui)] border-t border-line pt-8">
       <h2 id="sources" className="mono-label text-text-dim">
         Источники
       </h2>

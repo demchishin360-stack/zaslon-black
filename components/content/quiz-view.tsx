@@ -132,7 +132,7 @@ export function QuizView() {
           ) : null}
 
           <form ref={formRef} onSubmit={submit} noValidate>
-            <div className="flex items-baseline justify-between gap-4 border-y border-line py-3">
+            <div className="flex items-baseline justify-between gap-4 rounded-[var(--radius-ui)] border-y border-line py-3">
               <MonoLabel>Вопросы</MonoLabel>
               <p className="mono-label text-text-dim" aria-live="polite">
                 Отвечено {answered} / {total}
@@ -145,7 +145,7 @@ export function QuizView() {
                 return (
                   <fieldset
                     key={question.id}
-                    className="border-b border-line py-5"
+                    className="rounded-[var(--radius-ui)] border-b border-line py-5"
                   >
                     <legend className="w-full">
                       <span className="grid grid-cols-[32px_1fr] items-baseline gap-3">
@@ -257,11 +257,11 @@ export function QuizView() {
                 <MonoLabel className="mb-3 block">
                   Три шага для тебя
                 </MonoLabel>
-                <ol className="border-t border-line">
+                <ol className="rounded-[var(--radius-ui)] border-t border-line">
                   {recommendations.map((item, index) => (
                     <li
                       key={item.id}
-                      className="grid grid-cols-[32px_1fr] gap-3 border-b border-line py-4"
+                      className="grid grid-cols-[32px_1fr] gap-3 rounded-[var(--radius-ui)] border-b border-line py-4"
                     >
                       <span className="mono-label pt-1 text-text-dim">
                         {String(index + 1).padStart(2, '0')}

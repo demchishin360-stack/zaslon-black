@@ -5,7 +5,7 @@ import { MonoLabel } from '@/components/ui/mono-label'
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-line md:mt-32">
+    <footer className="mt-24 rounded-[var(--radius-ui)] border-t border-line md:mt-32">
       <Container className="py-12 md:py-16">
         <div className="grid gap-10 md:grid-cols-[1fr_auto] md:gap-16">
           <div className="max-w-[420px]">
@@ -41,7 +41,7 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-ui)] border-t border-line pt-6">
           <p className="mono-label text-text-dim">
             © 2026 {SITE_NAME} · без трекеров
           </p>

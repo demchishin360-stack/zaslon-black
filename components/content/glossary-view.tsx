@@ -205,7 +205,7 @@ export function GlossaryView({ terms }: { terms: GlossaryTerm[] }) {
                   key={groupLetter}
                   id={letterId(groupLetter)}
                   aria-labelledby={`${letterId(groupLetter)}-title`}
-                  className="scroll-mt-24 border-t border-line first:border-t-0"
+                  className="scroll-mt-24 rounded-[var(--radius-ui)] border-t border-line first:border-t-0"
                 >
                   <h2
                     id={`${letterId(groupLetter)}-title`}
@@ -219,7 +219,7 @@ export function GlossaryView({ terms }: { terms: GlossaryTerm[] }) {
                       <div
                         key={term.slug}
                         id={term.slug}
-                        className="scroll-mt-24 border-t border-line py-7"
+                        className="scroll-mt-24 rounded-[var(--radius-ui)] border-t border-line py-7"
                       >
                         <dt className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                           <span className="text-xl font-semibold tracking-[-0.01em] text-text">
@@ -241,7 +241,7 @@ export function GlossaryView({ terms }: { terms: GlossaryTerm[] }) {
                             </span>
                             {term.plain}
                           </p>
-                          <p className="border-t border-line py-1 pl-4">
+                          <p className="rounded-[var(--radius-ui)] border-t border-line py-1 pl-4">
                             <span className="mono-label mr-2 text-text-dim">
                               Пример:
                             </span>
@@ -265,7 +265,7 @@ export function GlossaryView({ terms }: { terms: GlossaryTerm[] }) {
               ))
             )}
 
-            <p className="mt-10 border-t border-line pt-6 text-sm leading-relaxed text-text-dim">
+            <p className="mt-10 rounded-[var(--radius-ui)] border-t border-line pt-6 text-sm leading-relaxed text-text-dim">
               Словарь будет расширяться: к публикации — около 50 терминов. Если
               встретил незнакомое слово в статье и его здесь нет, напиши через{' '}
               <Link href="/o-proekte#kontakty" className="link-underline">

@@ -62,7 +62,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-line bg-bg">
+      <header className="sticky top-0 z-40 rounded-b-[var(--radius-ui)] border-b border-line bg-bg">
         <Container className="flex h-16 items-center justify-between gap-6">
           <Link
             href="/"
@@ -127,7 +127,7 @@ export function SiteHeader() {
         hidden={!open}
         className="fixed inset-0 z-50 flex flex-col bg-bg lg:hidden"
       >
-        <div className="border-b border-line">
+        <div className="rounded-[var(--radius-ui)] border-b border-line">
           <Container className="flex h-16 items-center justify-between">
             <span className="mono-label text-sm font-medium tracking-[0.14em] text-text">
               ЗАСЛОН
@@ -181,7 +181,7 @@ export function SiteHeader() {
           </Container>
         </nav>
 
-        <Container className="border-t border-line py-6">
+        <Container className="rounded-[var(--radius-ui)] border-t border-line py-6">
           <p className="text-sm leading-relaxed text-text-dim">
             Ни аккаунтов, ни трекеров. Всё работает в твоём браузере.
           </p>

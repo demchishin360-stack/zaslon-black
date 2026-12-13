@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Wordmark } from '@/components/ui/wordmark'
 import { FOOTER_LINKS, SITE_NAME } from '@/lib/site'
 import { Container } from '@/components/ui/container'
 import { MonoLabel } from '@/components/ui/mono-label'
@@ -10,9 +11,9 @@ export function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-[1fr_auto] md:gap-16">
           <div className="max-w-[420px]">
             <div className="flex items-baseline gap-2">
-              <span className="mono-label text-sm font-medium tracking-[0.14em] text-text">
-                ЗАСЛОН
-              </span>
+            <span aria-hidden="true" className="flex items-center gap-1.5">
+              <Wordmark text="ЗАСЛОН" />
+            </span>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-text-dim">
               Личная кибербезопасность: как защититься заранее и что делать,

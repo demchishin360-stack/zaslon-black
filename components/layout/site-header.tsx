@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 import { PRIMARY_NAV } from '@/lib/site'
 import { cn } from '@/lib/cn'
 import { Container } from '@/components/ui/container'
+import { Wordmark } from '@/components/ui/wordmark'
 import { SearchDialog } from '@/components/search/search-dialog'
 
 function isActive(pathname: string, href: string) {
@@ -69,8 +70,8 @@ export function SiteHeader() {
             className="flex items-baseline gap-2"
             aria-label="Заслон — на главную"
           >
-            <span className="mono-label text-sm font-medium tracking-[0.14em] text-text">
-              ЗАСЛОН
+            <span aria-hidden="true" className="flex items-center gap-1.5">
+              <Wordmark text="ЗАСЛОН" />
             </span>
           </Link>
 
@@ -129,8 +130,8 @@ export function SiteHeader() {
       >
         <div className="rounded-[var(--radius-ui)] border-b border-line">
           <Container className="flex h-16 items-center justify-between">
-            <span className="mono-label text-sm font-medium tracking-[0.14em] text-text">
-              ЗАСЛОН
+            <span aria-hidden="true" className="flex items-center gap-1.5">
+              <Wordmark text="ЗАСЛОН" />
             </span>
             <button
               ref={closeRef}

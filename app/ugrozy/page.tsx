@@ -46,7 +46,7 @@ export default function ThreatsPage() {
           })}
         </div>
 
-        <div className="mt-16 max-w-[720px] border-t border-line pt-8">
+        <div className="mt-16 max-w-[720px] rounded-[var(--radius-ui)] border-t border-line pt-8">
           <MonoLabel className="mb-4 block">Следующая волна</MonoLabel>
           <ul className="space-y-2 text-[0.9375rem] leading-relaxed text-text-dim">
             {NEXT_WAVE.map((title) => (

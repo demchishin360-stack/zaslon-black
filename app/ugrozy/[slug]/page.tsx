@@ -80,11 +80,11 @@ export default async function ThreatPage({
             </p>
           </StatusNote>
 
-          <ul className="mt-8 border-t border-line">
+          <ul className="mt-8 rounded-[var(--radius-ui)] border-t border-line">
             {ARTICLE_OUTLINE.map((item) => (
               <li
                 key={item}
-                className="border-b border-line py-4 text-[0.9375rem] leading-relaxed text-text-dim"
+                className="rounded-[var(--radius-ui)] border-b border-line py-4 text-[0.9375rem] leading-relaxed text-text-dim"
               >
                 {item}
               </li>

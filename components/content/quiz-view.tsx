@@ -219,7 +219,7 @@ export function QuizView() {
             </div>
 
             {mounted && !storageOk ? (
-              <p className="mt-4 border-l-2 border-line pl-3 text-sm leading-relaxed text-text-dim">
+              <p className="mt-4 rounded-[var(--radius-ui)] border-l-2 border-line pl-3 text-sm leading-relaxed text-text-dim">
                 Браузер не разрешает сохранять данные (например, в приватном
                 режиме). Проверка работает, но отметка о прохождении не
                 сохранится.

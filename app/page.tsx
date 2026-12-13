@@ -54,7 +54,7 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={websiteLd} />
-      <section className="border-b border-line">
+      <section className="rounded-[var(--radius-ui)] border-b border-line">
         <Container className="py-16 md:py-24">
           <MonoLabel>Личная кибербезопасность</MonoLabel>
           <h1 className="display-1 mt-6 max-w-[860px] text-text">
@@ -81,7 +81,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section className="border-b border-line">
+      <section className="rounded-[var(--radius-ui)] border-b border-line">
         <Container className="py-16 md:py-24">
           <SectionHeading
             label="Начать"
@@ -104,12 +104,12 @@ export default function HomePage() {
                 {item.note}
               </Step>
             ))}
-            <div className="border-t border-line" />
+            <div className="rounded-[var(--radius-ui)] border-t border-line" />
           </div>
         </Container>
       </section>
 
-      <section className="border-b border-line">
+      <section className="rounded-[var(--radius-ui)] border-b border-line">
         <Container className="py-16 md:py-24">
           <SectionHeading
             label="Угрозы"
@@ -133,7 +133,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section className="border-b border-line">
+      <section className="rounded-[var(--radius-ui)] border-b border-line">
         <Container className="py-16 md:py-24">
           <SectionHeading
             label="Инструменты"
@@ -142,7 +142,7 @@ export default function HomePage() {
           />
 
           <div className="grid gap-4 md:grid-cols-2">
-            <div className="border border-line bg-surface p-6">
+            <div className="rounded-[var(--radius-ui)] border border-line bg-surface p-6">
               <MonoLabel tone="dim">Проверка</MonoLabel>
               <h3 className="heading-3 mt-4">
                 Насколько ты защищён — квиз на 3 минуты
@@ -156,7 +156,7 @@ export default function HomePage() {
               </Button>
             </div>
 
-            <div className="border border-line bg-surface p-6">
+            <div className="rounded-[var(--radius-ui)] border border-line bg-surface p-6">
               <MonoLabel tone="dim">Словарь</MonoLabel>
               <h3 className="heading-3 mt-4">
                 Что такое стилер, 2FA и SIM-swap
@@ -173,7 +173,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section className="border-b border-line">
+      <section className="rounded-[var(--radius-ui)] border-b border-line">
         <Container className="py-16 md:py-24">
           <SectionHeading label="Обновления" title="Свежие материалы" />
 
@@ -203,7 +203,7 @@ export default function HomePage() {
 
       <section>
         <Container className="py-16 md:py-24">
-          <div className="border border-line bg-surface p-6 md:p-8">
+          <div className="rounded-[var(--radius-ui)] border border-line bg-surface p-6 md:p-8">
             <MonoLabel className="text-text">Доверие</MonoLabel>
             <p className="mt-4 max-w-[720px] text-xl font-semibold leading-snug tracking-[-0.01em] md:text-2xl">
               Ни аккаунтов, ни трекеров, ни рекламы. Всё работает в твоём

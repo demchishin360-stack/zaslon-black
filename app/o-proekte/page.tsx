@@ -144,7 +144,7 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="mt-16 border-t border-line pt-8">
+        <div className="mt-16 rounded-[var(--radius-ui)] border-t border-line pt-8">
           <MonoLabel className="block">
             Код — MIT · Тексты — CC BY-NC-SA 4.0
           </MonoLabel>

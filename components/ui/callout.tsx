@@ -4,9 +4,9 @@ import { cn } from '@/lib/cn'
 type Variant = 'note' | 'danger' | 'neutral'
 
 const variants: Record<Variant, { box: string; label: string }> = {
-  note: { box: 'border-l-2 border-line bg-surface', label: 'text-text' },
-  danger: { box: 'border-l-2 border-line bg-surface', label: 'text-text-dim' },
-  neutral: { box: 'border-l-2 border-line bg-surface', label: 'text-text-dim' },
+  note: { box: 'rounded-[var(--radius-ui)] border-l-2 border-line bg-surface', label: 'text-text' },
+  danger: { box: 'rounded-[var(--radius-ui)] border-l-2 border-line bg-surface', label: 'text-text-dim' },
+  neutral: { box: 'rounded-[var(--radius-ui)] border-l-2 border-line bg-surface', label: 'text-text-dim' },
 }
 
 export function Callout({

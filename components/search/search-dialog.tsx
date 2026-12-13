@@ -205,7 +205,7 @@ export function SearchDialog() {
               Поиск по сайту
             </h2>
 
-            <div className="flex items-center gap-3 border-b border-line px-4">
+            <div className="flex items-center gap-3 rounded-[var(--radius-ui)] border-b border-line px-4">
               <svg
                 viewBox="0 0 20 20"
                 aria-hidden="true"
@@ -339,7 +339,7 @@ export function SearchDialog() {
               )}
             </div>
 
-            <div className="flex items-center justify-between gap-4 border-t border-line px-4 py-2">
+            <div className="flex items-center justify-between gap-4 rounded-[var(--radius-ui)] border-t border-line px-4 py-2">
               <p className="mono-label text-text-dim">
                 ↑ ↓ — выбрать · Enter — открыть
               </p>

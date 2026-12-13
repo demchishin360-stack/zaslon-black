@@ -8,7 +8,7 @@ export function Toc({ items }: { items: TocItem[] }) {
     <aside className="hidden xl:block">
       <nav aria-label="Содержание" className="sticky top-24">
         <MonoLabel className="mb-4 block">Содержание</MonoLabel>
-        <ul className="space-y-2 border-l border-line">
+        <ul className="space-y-2 rounded-[var(--radius-ui)] border-l border-line">
           {items.map((item) => (
             <li key={item.id}>
               <a

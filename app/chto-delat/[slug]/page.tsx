@@ -84,11 +84,11 @@ export default async function ScenarioPage({
 
           <div className="mt-10">
             <MonoLabel className="mb-4 block">Что будет на странице</MonoLabel>
-            <ol className="border-t border-line">
+            <ol className="rounded-[var(--radius-ui)] border-t border-line">
               {PLAN_OUTLINE.map((item) => (
                 <li
                   key={item.number}
-                  className="grid grid-cols-[40px_1fr] gap-x-4 border-b border-line py-4 md:grid-cols-[56px_1fr]"
+                  className="grid grid-cols-[40px_1fr] gap-x-4 rounded-[var(--radius-ui)] border-b border-line py-4 md:grid-cols-[56px_1fr]"
                 >
                   <span className="mono-label pt-1 text-text-dim">
                     {item.number}
@@ -126,7 +126,7 @@ export default async function ScenarioPage({
             </ul>
           </Callout>
 
-          <div className="mt-10 border-t border-line pt-6">
+          <div className="mt-10 rounded-[var(--radius-ui)] border-t border-line pt-6">
             <MonoLabel className="mb-4 block">Другие ситуации</MonoLabel>
             <ul className="space-y-2">
               {others.map((item) => (

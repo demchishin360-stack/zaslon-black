@@ -155,7 +155,7 @@ export function SiteHeader() {
               {PRIMARY_NAV.map((item, index) => {
                 const active = isActive(pathname, item.href)
                 return (
-                  <li key={item.href} className="border-b border-line">
+                  <li key={item.href} className="rounded-[var(--radius-ui)] border-b border-line">
                     <Link
                       href={item.href}
                       aria-current={active ? 'page' : undefined}

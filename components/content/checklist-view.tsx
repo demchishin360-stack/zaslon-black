@@ -66,7 +66,7 @@ export function ChecklistView({ set }: { set: ChecklistSet }) {
                       href={href}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'flex items-baseline justify-between gap-3 border-l-2 py-2 pl-3 text-[0.9375rem] transition-colors',
+                        'flex items-baseline justify-between gap-3 rounded-[var(--radius-ui)] border-l-2 py-2 pl-3 text-[0.9375rem] transition-colors',
                         active
                           ? 'border-line text-text'
                           : 'border-line text-text-dim hover:border-text-mute hover:text-text',

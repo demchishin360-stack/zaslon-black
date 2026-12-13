@@ -78,7 +78,7 @@ export default function HomePage() {
           <SectionHeading
             label="Угрозы"
             title="Что чаще всего приводит к угону"
-            description="Шесть статей о том, как распознать атаку и закрыть её последствия."
+            description="Статьи о том, как распознать атаку и закрыть её последствия. Начни с фишинга и стилеров."
             href="/ugrozy"
             linkLabel="Все статьи →"
           />

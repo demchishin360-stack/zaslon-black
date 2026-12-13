@@ -63,14 +63,14 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 rounded-b-[var(--radius-ui)] border-b border-line bg-bg">
+      <header className="sticky top-0 z-40 border-b border-line bg-bg">
         <Container className="flex h-16 items-center justify-between gap-6">
           <Link
             href="/"
-            className="flex items-baseline gap-2"
+            className="flex items-center gap-2"
             aria-label="Заслон — на главную"
           >
-            <span aria-hidden="true" className="flex items-center gap-1.5">
+            <span aria-hidden="true" className="flex items-center gap-1">
               <Wordmark text="ЗАСЛОН" />
             </span>
           </Link>

@@ -66,7 +66,7 @@ function Dot({ active }: { active: boolean }) {
     <span
       aria-hidden="true"
       className={cn(
-        'inline-block h-3 w-3 rounded-full',
+        'inline-block h-2 w-2 rounded-full',
         active ? 'bg-text' : 'bg-transparent',
       )}
     />
@@ -77,7 +77,7 @@ function Letter({ matrix }: { matrix: LetterMatrix }) {
   return (
     <span className="inline-block">
       {matrix.map((row, y) => (
-        <span key={y} className="block flex items-center gap-0.5">
+        <span key={y} className="block flex items-center gap-0">
           {row.map((cell, x) => (
             <Dot key={x} active={cell === 1} />
           ))}
@@ -90,7 +90,7 @@ function Letter({ matrix }: { matrix: LetterMatrix }) {
 export function Wordmark({ text, className }: { text: string; className?: string }) {
   return (
     <span
-      className={cn('flex items-center gap-2', className)}
+      className={cn('flex items-center gap-1', className)}
       aria-label={text}
     >
       {text.split('').map((letter, index) => {

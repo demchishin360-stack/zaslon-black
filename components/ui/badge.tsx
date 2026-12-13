@@ -21,7 +21,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'mono-label inline-flex items-center border px-2 py-1 leading-none',
+        'mono-label inline-flex items-center rounded-full border px-2 py-1 leading-none',
         variants[variant],
         className,
       )}

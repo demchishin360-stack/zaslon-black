@@ -21,7 +21,7 @@ export function Callout({
   className?: string
 }) {
   return (
-    <div className={cn('p-6', variants[variant].box, className)}>
+    <div className={cn('rounded-[var(--radius-ui)] p-6', variants[variant].box, className)}>
       {label ? (
         <p className={cn('mono-label mb-3', variants[variant].label)}>{label}</p>
       ) : null}

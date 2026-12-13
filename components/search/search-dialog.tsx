@@ -172,7 +172,7 @@ export function SearchDialog() {
         onClick={openDialog}
         aria-label="Поиск по сайту"
         aria-haspopup="dialog"
-        className="grid h-10 w-10 place-items-center border border-line text-text-dim transition-colors hover:border-text-mute hover:text-text"
+        className="grid h-10 w-10 place-items-center rounded-[var(--radius-ui)] border border-line text-text-dim transition-colors hover:border-text-mute hover:text-text"
       >
         <svg
           viewBox="0 0 20 20"
@@ -199,7 +199,7 @@ export function SearchDialog() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="search-title"
-            className="mx-auto w-full max-w-[640px] border border-line bg-bg"
+            className="mx-auto w-full max-w-[640px] rounded-[var(--radius-ui)] border border-line bg-bg"
           >
             <h2 id="search-title" className="sr-only">
               Поиск по сайту
@@ -236,13 +236,13 @@ export function SearchDialog() {
                 aria-activedescendant={
                   results[active] ? `search-result-${active}` : undefined
                 }
-                className="h-14 w-full bg-transparent text-base text-text placeholder:text-text-dim [&::-webkit-search-cancel-button]:hidden"
+                className="h-14 w-full rounded-[var(--radius-ui)] bg-transparent text-base text-text placeholder:text-text-dim [&::-webkit-search-cancel-button]:hidden"
               />
 
               <button
                 type="button"
                 onClick={() => closeDialog()}
-                className="mono-label shrink-0 border border-line px-2 py-1 text-text-dim transition-colors hover:border-text-mute hover:text-text"
+                className="mono-label shrink-0 rounded-[var(--radius-ui)] border border-line px-2 py-1 text-text-dim transition-colors hover:border-text-mute hover:text-text"
               >
                 Esc
               </button>
@@ -264,7 +264,7 @@ export function SearchDialog() {
                   <button
                     type="button"
                     onClick={() => void loadIndex()}
-                    className="mono-label mt-4 border border-line px-3 py-2 text-text transition-colors hover:border-text-mute"
+                    className="mono-label mt-4 rounded-[var(--radius-ui)] border border-line px-3 py-2 text-text transition-colors hover:border-text-mute"
                   >
                     Повторить
                   </button>
@@ -288,7 +288,7 @@ export function SearchDialog() {
                           setActive(0)
                           inputRef.current?.focus()
                         }}
-                        className="mono-label border border-line px-3 py-1.5 text-text-dim transition-colors hover:border-text-mute hover:text-text"
+                        className="mono-label rounded-[var(--radius-ui)] border border-line px-3 py-1.5 text-text-dim transition-colors hover:border-text-mute hover:text-text"
                       >
                         {example}
                       </button>
@@ -316,8 +316,8 @@ export function SearchDialog() {
                         aria-selected={index === active}
                         onClick={() => closeDialog(false)}
                         onMouseEnter={() => setActive(index)}
-                        className={cn(
-                          'flex min-h-14 items-start gap-3 border-b border-line px-4 py-3 transition-colors',
+                          className={cn(
+                            'flex min-h-14 items-start gap-3 rounded-[var(--radius-ui)] border-b border-line px-4 py-3 transition-colors',
                           index === active ? 'bg-surface-2' : 'bg-transparent',
                         )}
                       >

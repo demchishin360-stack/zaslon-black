@@ -13,7 +13,7 @@ export function Card({
   return (
     <div
       className={cn(
-        'border border-line bg-surface p-6',
+        'rounded-[var(--radius-ui)] border border-line bg-surface p-6',
         interactive && 'transition-colors duration-150 hover:border-text-mute hover:bg-surface-2',
         className,
       )}

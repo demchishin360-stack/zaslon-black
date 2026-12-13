@@ -50,13 +50,13 @@ export function SiteFooter() {
           <div className="flex items-center gap-2" aria-label="Язык сайта">
             <span
               aria-current="true"
-              className="mono-label border border-text-mute px-2 py-1 text-text"
+              className="mono-label rounded-[var(--radius-ui)] border border-text-mute px-2 py-1 text-text"
             >
               Рус
             </span>
             <span
               title="Английская версия появится позже"
-              className="mono-label border border-line px-2 py-1 text-text-dim"
+              className="mono-label rounded-[var(--radius-ui)] border border-line px-2 py-1 text-text-dim"
             >
               Eng · скоро
             </span>

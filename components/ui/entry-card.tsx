@@ -27,7 +27,7 @@ export function EntryCard({
     <Link
       href={href}
       className={cn(
-        'group flex h-full flex-col border border-line bg-surface p-6 transition-colors duration-150 hover:border-text-mute hover:bg-surface-2',
+        'group flex h-full flex-col rounded-[var(--radius-ui)] border border-line bg-surface p-6 transition-colors duration-150 hover:border-text-mute hover:bg-surface-2',
         className,
       )}
     >

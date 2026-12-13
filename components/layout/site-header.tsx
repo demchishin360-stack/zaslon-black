@@ -108,7 +108,7 @@ export function SiteHeader() {
               onClick={() => setOpen(true)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="mono-label flex items-center gap-2 border border-text-mute px-3 py-2 text-text transition-colors hover:border-text-mute lg:hidden"
+              className="mono-label flex items-center gap-2 rounded-[var(--radius-ui)] border border-text-mute px-3 py-2 text-text transition-colors hover:border-text-mute lg:hidden"
             >
               Меню
               <span aria-hidden="true" className="text-text-dim">
@@ -140,7 +140,7 @@ export function SiteHeader() {
                 setOpen(false)
                 triggerRef.current?.focus()
               }}
-              className="mono-label border border-text-mute px-3 py-2 text-text transition-colors hover:border-text-mute"
+              className="mono-label rounded-[var(--radius-ui)] border border-text-mute px-3 py-2 text-text transition-colors hover:border-text-mute"
             >
               Закрыть
               <span aria-hidden="true" className="ml-2 text-text-dim">

@@ -23,7 +23,8 @@
     monospace;
 
   --spacing: 0.25rem;
-  --radius-ui: 2px;
+  --radius-ui: 24px;
+  --radius-pill: 9999px;
 }
 
 @layer base {

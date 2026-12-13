@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 import { PRIMARY_NAV } from '@/lib/site'
 import { cn } from '@/lib/cn'
 import { Container } from '@/components/ui/container'
+import { SearchDialog } from '@/components/search/search-dialog'
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`)
@@ -77,19 +78,23 @@ export function SiteHeader() {
             </ul>
           </nav>
 
-          <button
-            ref={triggerRef}
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            className="mono-label flex items-center gap-2 border border-text-mute px-3 py-2 text-text transition-colors hover:border-text-mute lg:hidden"
-          >
-            Меню
-            <span aria-hidden="true" className="text-text-dim">
-              +
-            </span>
-          </button>
+          <div className="flex items-center gap-2">
+            <SearchDialog />
+
+            <button
+              ref={triggerRef}
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              className="mono-label flex items-center gap-2 border border-text-mute px-3 py-2 text-text transition-colors hover:border-text-mute lg:hidden"
+            >
+              Меню
+              <span aria-hidden="true" className="text-text-dim">
+                +
+              </span>
+            </button>
+          </div>
         </Container>
       </header>
 

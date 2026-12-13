@@ -15,10 +15,14 @@ const STATIC_PAGES = [
   { href: '/', label: 'Главная' },
   { href: '/checklist', label: 'Базовый чек-лист' },
   { href: '/checklist/gamer', label: 'Чек-лист геймера' },
+  { href: '/checklist/streamer', label: 'Чек-лист стримера' },
+  { href: '/checklist/parent', label: 'Чек-лист родителя' },
+  { href: '/checklist/business', label: 'Чек-лист малого бизнеса' },
   { href: '/test', label: 'Проверка — квиз' },
   { href: '/slovar', label: 'Словарь' },
   { href: '/o-proekte', label: 'О проекте' },
   { href: '/konfidencialnost', label: 'Политика конфиденциальности' },
+  { href: '/karta-sajta', label: 'Карта сайта' },
 ]
 
 function LinkList({

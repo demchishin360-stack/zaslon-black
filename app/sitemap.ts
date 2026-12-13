@@ -1,12 +1,15 @@
 import type { MetadataRoute } from 'next'
 import { CATEGORY_PATHS, getAllArticles } from '@/lib/content'
+import { CHECKLISTS } from '@/data/checklists'
 import { SCENARIOS, THREATS, TOOLS } from '@/data/planned'
 import { SITE_URL } from '@/lib/site'
 
 const STATIC_PATHS = [
   '/',
   '/checklist',
-  '/checklist/gamer',
+  ...CHECKLISTS.filter((set) => set.slug !== 'basic').map(
+    (set) => `/checklist/${set.slug}`,
+  ),
   '/chto-delat',
   '/ugrozy',
   '/instrumenty',

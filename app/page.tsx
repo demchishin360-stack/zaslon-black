@@ -8,12 +8,18 @@ import { SectionHeading } from '@/components/ui/section-heading'
 import { Step } from '@/components/ui/step'
 import { CHECKLISTS } from '@/data/checklists'
 import { THREATS } from '@/data/planned'
+import {
+  CATEGORY_LABELS,
+  CATEGORY_PATHS,
+  getLatestArticles,
+} from '@/lib/content'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
 }
 
 const startSteps = CHECKLISTS[0].items.slice(0, 3)
+const latestArticles = getLatestArticles(3)
 
 export default function HomePage() {
   return (
@@ -141,18 +147,25 @@ export default function HomePage() {
         <Container className="py-16 md:py-24">
           <SectionHeading label="Обновления" title="Свежие материалы" />
 
-          <p className="max-w-[640px] text-[1.0625rem] leading-[1.65] text-text-dim">
-            Первые статьи — о фишинге, стилерах и угоне сессии — выйдут здесь
-            с датами обновления. Пока начните с чек-листа: он полезен уже
-            сейчас.
-          </p>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {latestArticles.map((article) => (
+              <EntryCard
+                key={`${article.category}-${article.slug}`}
+                href={`${CATEGORY_PATHS[article.category]}/${article.slug}`}
+                label={CATEGORY_LABELS[article.category]}
+                title={article.title}
+                description={article.description}
+                meta={`${article.readingTime} мин`}
+              />
+            ))}
+          </div>
 
           <p className="mt-8">
             <Link
-              href="/checklist"
+              href="/ugrozy"
               className="link-underline text-[0.9375rem] text-text-dim"
             >
-              Открыть базовый чек-лист →
+              Все статьи об угрозах →
             </Link>
           </p>
         </Container>

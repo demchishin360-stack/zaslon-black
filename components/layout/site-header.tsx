@@ -76,7 +76,7 @@ export function SiteHeader() {
           </Link>
 
           <nav aria-label="Основная навигация" className="hidden lg:block">
-            <ul className="flex items-center gap-6">
+            <ul className="flex items-center gap-5">
               {PRIMARY_NAV.map((item) => {
                 const active = isActive(pathname, item.href)
                 return (
@@ -85,10 +85,8 @@ export function SiteHeader() {
                       href={item.href}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'relative py-2 text-[0.9375rem] font-medium transition-colors hover:text-text',
-                        active ? 'text-text' : 'text-text-dim',
-                        active &&
-                          'after:absolute after:inset-x-0 after:-bottom-[9px] after:h-px after:bg-text-mute',
+                        'text-[0.9375rem] font-medium transition-colors',
+                        active ? 'text-text' : 'text-text-dim hover:text-text',
                       )}
                     >
                       {item.label}
@@ -108,7 +106,7 @@ export function SiteHeader() {
               onClick={() => setOpen(true)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="mono-label flex h-9 w-9 items-center justify-center rounded-[var(--radius-ui)] border border-text-mute px-0 text-text transition-colors hover:bg-surface-2 hover:border-text-mute lg:hidden"
+              className="mono-label flex h-9 w-9 items-center justify-center rounded-full border border-text-mute px-0 text-text transition-colors hover:bg-surface-2 hover:border-text-mute lg:hidden"
             >
               <span className="text-xs font-medium">+</span>
             </button>

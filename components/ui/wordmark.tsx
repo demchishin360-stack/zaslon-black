@@ -66,7 +66,7 @@ function Dot({ active }: { active: boolean }) {
     <span
       aria-hidden="true"
       className={cn(
-        'inline-block h-3 w-3 rounded-full',
+        'inline-block h-2 w-2 rounded-full',
         active ? 'bg-text' : 'bg-transparent',
       )}
     />

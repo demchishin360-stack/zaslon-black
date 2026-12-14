@@ -16,9 +16,26 @@ function isActive(pathname: string, href: string) {
 export function SiteHeader() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
+  const [headerVisible, setHeaderVisible] = useState(true)
+  const lastScrollY = useRef(0)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const onScroll = () => {
+      const currentScrollY = window.scrollY
+      if (currentScrollY > lastScrollY.current && currentScrollY > 80) {
+        setHeaderVisible(false)
+      } else if (currentScrollY < lastScrollY.current || currentScrollY <= 80) {
+        setHeaderVisible(true)
+      }
+      lastScrollY.current = currentScrollY
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -63,7 +80,12 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-line bg-bg">
+      <header
+        className={cn(
+          'fixed top-0 z-40 left-0 right-0 border-b border-line bg-bg transition-transform duration-300 ease-out',
+          headerVisible ? 'translate-y-0' : '-translate-y-full',
+        )}
+      >
         <Container className="flex h-16 items-center justify-between gap-4 px-5 md:px-10">
           <Link
             href="/"

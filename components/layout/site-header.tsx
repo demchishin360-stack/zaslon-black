@@ -64,7 +64,7 @@ export function SiteHeader() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-line bg-bg">
-        <Container className="flex h-16 items-center justify-between gap-6">
+        <Container className="flex h-16 items-center justify-between gap-4">
           <Link
             href="/"
             className="flex items-center gap-2"
@@ -76,7 +76,7 @@ export function SiteHeader() {
           </Link>
 
           <nav aria-label="Основная навигация" className="hidden lg:block">
-            <ul className="flex items-center gap-7">
+            <ul className="flex items-center gap-6">
               {PRIMARY_NAV.map((item) => {
                 const active = isActive(pathname, item.href)
                 return (
@@ -85,7 +85,7 @@ export function SiteHeader() {
                       href={item.href}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'relative inline-block py-2 text-[0.9375rem] transition-colors hover:text-text',
+                        'relative py-2 text-[0.9375rem] font-medium transition-colors hover:text-text',
                         active ? 'text-text' : 'text-text-dim',
                         active &&
                           'after:absolute after:inset-x-0 after:-bottom-[9px] after:h-px after:bg-text-mute',
@@ -108,12 +108,9 @@ export function SiteHeader() {
               onClick={() => setOpen(true)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="mono-label flex items-center gap-2 rounded-[var(--radius-ui)] border border-text-mute px-3 py-2 text-text transition-colors hover:border-text-mute lg:hidden"
+              className="mono-label flex h-9 w-9 items-center justify-center rounded-[var(--radius-ui)] border border-text-mute px-0 text-text transition-colors hover:bg-surface-2 hover:border-text-mute lg:hidden"
             >
-              Меню
-              <span aria-hidden="true" className="text-text-dim">
-                +
-              </span>
+              <span className="text-xs font-medium">+</span>
             </button>
           </div>
         </Container>
@@ -128,9 +125,9 @@ export function SiteHeader() {
         hidden={!open}
         className="fixed inset-0 z-50 flex flex-col bg-bg lg:hidden"
       >
-        <div className="rounded-[var(--radius-ui)] border-b border-line">
+        <div className="border-b border-line">
           <Container className="flex h-16 items-center justify-between">
-            <span aria-hidden="true" className="flex items-center gap-1.5">
+            <span aria-hidden="true" className="flex items-center gap-1">
               <Wordmark text="ЗАСЛОН" />
             </span>
             <button
@@ -140,28 +137,25 @@ export function SiteHeader() {
                 setOpen(false)
                 triggerRef.current?.focus()
               }}
-              className="mono-label rounded-[var(--radius-ui)] border border-text-mute px-3 py-2 text-text transition-colors hover:border-text-mute"
+              className="mono-label h-9 w-9 items-center justify-center rounded-[var(--radius-ui)] border border-text-mute px-0 text-text transition-colors hover:bg-surface-2 hover:border-text-mute"
             >
-              Закрыть
-              <span aria-hidden="true" className="ml-2 text-text-dim">
-                ×
-              </span>
+              <span className="text-xs font-medium">×</span>
             </button>
           </Container>
         </div>
 
         <nav aria-label="Мобильная навигация" className="flex-1 overflow-y-auto">
           <Container className="py-8">
-            <ul>
+            <ul className="space-y-1">
               {PRIMARY_NAV.map((item, index) => {
                 const active = isActive(pathname, item.href)
                 return (
-                  <li key={item.href} className="rounded-[var(--radius-ui)] border-b border-line">
+                  <li key={item.href}>
                     <Link
                       href={item.href}
                       aria-current={active ? 'page' : undefined}
                       onClick={() => setOpen(false)}
-                      className="flex items-baseline gap-4 py-5"
+                      className="flex items-baseline gap-4 py-5 px-4 rounded-[var(--radius-ui)] transition-colors hover:bg-surface-2"
                     >
                       <span className="mono-label w-8 shrink-0 text-text-dim">
                         {String(index + 1).padStart(2, '0')}

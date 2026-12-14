@@ -66,7 +66,7 @@ function Dot({ active }: { active: boolean }) {
     <span
       aria-hidden="true"
       className={cn(
-        'inline-block h-2 w-2 rounded-full',
+        'inline-block h-3 w-3 rounded-full',
         active ? 'bg-text' : 'bg-transparent',
       )}
     />
@@ -90,7 +90,7 @@ function Letter({ matrix }: { matrix: LetterMatrix }) {
 export function Wordmark({ text, className }: { text: string; className?: string }) {
   return (
     <span
-      className={cn('flex items-center gap-1', className)}
+      className={cn('flex items-center gap-1.5', className)}
       aria-label={text}
     >
       {text.split('').map((letter, index) => {
@@ -99,7 +99,7 @@ export function Wordmark({ text, className }: { text: string; className?: string
           <Letter key={index} matrix={matrix} />
         ) : (
           // Fallback: буква не найдена в матрице — пустой placeholder
-          <span key={index} className="inline-block w-[24px]" />
+          <span key={index} className="inline-block w-[32px]" />
         )
       })}
     </span>

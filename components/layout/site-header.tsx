@@ -63,8 +63,8 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-md supports-[backdrop-blur]:bg-bg/75">
-        <Container className="flex h-16 items-center justify-between gap-3 px-5 md:px-10">
+      <header className="sticky top-0 z-40 border-b border-line bg-bg">
+        <Container className="flex h-16 items-center justify-between gap-4 px-5 md:px-10">
           <Link
             href="/"
             className="flex items-center gap-2"
@@ -75,8 +75,8 @@ export function SiteHeader() {
             </span>
           </Link>
 
-          <nav aria-label="Основная навигация" className="hidden lg:flex items-center gap-4">
-            <ul className="flex items-center gap-3">
+          <nav aria-label="Основная навигация" className="hidden lg:flex items-center gap-3">
+            <ul className="flex items-center gap-2">
               {PRIMARY_NAV.map((item) => {
                 const active = isActive(pathname, item.href)
                 return (
@@ -85,10 +85,10 @@ export function SiteHeader() {
                       href={item.href}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'relative flex items-center gap-1 rounded-[var(--radius-ui)] px-3 py-2 text-[0.9375rem] font-medium transition-all duration-200',
+                        'relative flex items-center rounded-[var(--radius-ui)] px-3 py-1.5 text-[0.9375rem] font-medium transition-all duration-200',
                         active
                           ? 'bg-surface text-text'
-                          : 'text-text-dim hover:bg-surface hover:text-text hover:-translate-y-0.5',
+                          : 'text-text-dim hover:bg-surface hover:text-text',
                       )}
                     >
                       {item.label}
@@ -137,7 +137,7 @@ export function SiteHeader() {
                 setOpen(false)
                 triggerRef.current?.focus()
               }}
-              className="mono-label flex h-9 w-9 items-center justify-center rounded-full border border-text-mute px-0 text-text transition-colors hover:bg-surface-2 hover:border-text-mute"
+              className="mono-label flex h-9 w-9 items-center justify-center rounded-full border border-text-mute px-0 text-text transition-all duration-200 hover:bg-surface-2 hover:border-text-mute"
             >
               <span className="text-xs font-medium">×</span>
             </button>
@@ -157,7 +157,9 @@ export function SiteHeader() {
                       onClick={() => setOpen(false)}
                       className={cn(
                         'flex items-center gap-4 py-4 px-3 rounded-[var(--radius-ui)] transition-all duration-200',
-                        active ? 'bg-surface text-text' : 'hover:bg-surface hover:text-text',
+                        active
+                          ? 'bg-surface text-text'
+                          : 'hover:bg-surface hover:text-text',
                       )}
                     >
                       <span className="mono-label w-8 shrink-0 text-text-dim">
@@ -179,7 +181,7 @@ export function SiteHeader() {
           </Container>
         </nav>
 
-        <Container className="rounded-[var(--radius-ui)] border-t border-line py-6">
+        <Container className="mt-8 border-t border-line pt-6">
           <p className="text-sm leading-relaxed text-text-dim">
             Ни аккаунтов, ни трекеров. Всё работает в твоём браузере.
           </p>

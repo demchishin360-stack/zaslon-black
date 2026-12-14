@@ -63,8 +63,8 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-line bg-bg">
-        <Container className="flex h-16 items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur supports-[backdrop-blur]:bg-bg/80">
+        <Container className="flex h-16 items-center justify-between gap-4 px-5 md:px-10">
           <Link
             href="/"
             className="flex items-center gap-2"
@@ -75,7 +75,7 @@ export function SiteHeader() {
             </span>
           </Link>
 
-          <nav aria-label="Основная навигация" className="hidden lg:block">
+          <nav aria-label="Основная навигация" className="hidden lg:flex items-center gap-5">
             <ul className="flex items-center gap-5">
               {PRIMARY_NAV.map((item) => {
                 const active = isActive(pathname, item.href)
@@ -135,7 +135,7 @@ export function SiteHeader() {
                 setOpen(false)
                 triggerRef.current?.focus()
               }}
-              className="mono-label h-9 w-9 items-center justify-center rounded-[var(--radius-ui)] border border-text-mute px-0 text-text transition-colors hover:bg-surface-2 hover:border-text-mute"
+              className="mono-label flex h-9 w-9 items-center justify-center rounded-full border border-text-mute px-0 text-text transition-colors hover:bg-surface-2 hover:border-text-mute"
             >
               <span className="text-xs font-medium">×</span>
             </button>
@@ -143,8 +143,8 @@ export function SiteHeader() {
         </div>
 
         <nav aria-label="Мобильная навигация" className="flex-1 overflow-y-auto">
-          <Container className="py-8">
-            <ul className="space-y-1">
+          <Container className="py-8 px-5 md:px-10">
+            <ul className="space-y-2">
               {PRIMARY_NAV.map((item, index) => {
                 const active = isActive(pathname, item.href)
                 return (
@@ -153,14 +153,14 @@ export function SiteHeader() {
                       href={item.href}
                       aria-current={active ? 'page' : undefined}
                       onClick={() => setOpen(false)}
-                      className="flex items-baseline gap-4 py-5 px-4 rounded-[var(--radius-ui)] transition-colors hover:bg-surface-2"
+                      className="flex items-center gap-4 py-4 px-3 rounded-[var(--radius-ui)] transition-colors hover:bg-surface-2"
                     >
                       <span className="mono-label w-8 shrink-0 text-text-dim">
                         {String(index + 1).padStart(2, '0')}
                       </span>
                       <span
                         className={cn(
-                          'text-2xl font-semibold tracking-[-0.02em]',
+                          'text-xl font-semibold tracking-[-0.02em]',
                           active ? 'text-text' : 'text-text-dim',
                         )}
                       >

@@ -147,9 +147,11 @@
     text-decoration-color: var(--color-text-dim);
   }
 
-  /* Плавные переходы для интерактивных элементов */
-  .transition-smooth {
-    transition: all 150ms ease;
+  /* Плавные переходы для всех интерактивных элементов */
+  .transition-all {
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 200ms;
   }
 
   /* Стили для плавной навигации по страницам */
@@ -164,6 +166,13 @@
     transform-origin: left;
     transition: transform 150ms ease;
     z-index: 50;
+  }
+
+  /* Мягкие фокус-состояния */
+  :focus-visible {
+    outline: 1px solid var(--color-text-mute);
+    outline-offset: 2px;
+    transition-outline: 200ms ease;
   }
 
   /* Текстовая колонка статей: 720px, выравнивание влево */

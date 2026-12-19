@@ -5,6 +5,7 @@ import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site'
 import { SkipLink } from '@/components/layout/skip-link'
 import { SiteHeader } from '@/components/layout/site-header'
 import { SiteFooter } from '@/components/layout/site-footer'
+import { LanguageProvider } from '@/components/i18n/language-provider'
 
 const interCyr = localFont({
   src: './fonts/inter-cyrillic-wght-normal.woff2',
@@ -119,10 +120,12 @@ export default function RootLayout({
       className={`${interCyr.variable} ${interLat.variable} ${monoCyr.variable} ${monoLat.variable}`}
     >
       <body className="min-h-dvh glyph-dot-grid font-sans text-text antialiased">
-        <SkipLink />
-        <SiteHeader />
-        <main id="main">{children}</main>
-        <SiteFooter />
+        <LanguageProvider>
+          <SkipLink />
+          <SiteHeader />
+          <main id="main">{children}</main>
+          <SiteFooter />
+        </LanguageProvider>
       </body>
     </html>
   )

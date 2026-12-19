@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -16,6 +16,7 @@ import {
   type SearchEntry,
 } from '@/lib/search'
 import { cn } from '@/lib/cn'
+import { useI18n } from '@/components/i18n/language-provider'
 
 const EXAMPLES = ['2FA', 'фишинг', 'стилер', 'Steam', 'деньги']
 
@@ -37,6 +38,7 @@ function Highlight({ text, query }: { text: string; query: string }) {
 
 export function SearchDialog() {
   const router = useRouter()
+  const { t } = useI18n()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [entries, setEntries] = useState<SearchEntry[] | null>(null)
@@ -170,7 +172,7 @@ export function SearchDialog() {
         ref={triggerRef}
         type="button"
         onClick={openDialog}
-        aria-label="Поиск по сайту"
+        aria-label={t.search.aria}
         aria-haspopup="dialog"
         className="grid h-10 w-10 place-items-center rounded-[var(--radius-ui)] border border-line text-text-dim transition-colors hover:border-text-mute hover:text-text"
       >
@@ -202,7 +204,7 @@ export function SearchDialog() {
             className="mx-auto w-full max-w-[640px] rounded-[var(--radius-ui)] border border-line bg-bg"
           >
             <h2 id="search-title" className="sr-only">
-              Поиск по сайту
+              {t.search.title}
             </h2>
 
             <div className="flex items-center gap-3 rounded-[var(--radius-ui)] border-b border-line px-4">
@@ -227,8 +229,8 @@ export function SearchDialog() {
                   setActive(0)
                 }}
                 onKeyDown={onInputKeyDown}
-                placeholder="2FA, фишинг, Steam…"
-                aria-label="Поиск по сайту"
+                placeholder={t.search.placeholder}
+                aria-label={t.search.aria}
                 role="combobox"
                 aria-expanded={results.length > 0}
                 aria-autocomplete="list"
@@ -250,7 +252,7 @@ export function SearchDialog() {
 
             <p className="sr-only" aria-live="polite">
               {query.trim() && !loading && !error
-                ? `Найдено: ${results.length}`
+                ? `${t.search.found}: ${results.length}`
                 : ''}
             </p>
 
@@ -258,25 +260,24 @@ export function SearchDialog() {
               {error ? (
                 <div className="p-5">
                   <p className="text-sm leading-relaxed text-text-dim">
-                    Не удалось загрузить поисковый индекс. Проверь соединение и
-                    попробуй ещё раз.
+                    {t.search.error}
                   </p>
                   <button
                     type="button"
                     onClick={() => void loadIndex()}
                     className="mono-label mt-4 rounded-[var(--radius-ui)] border border-line px-3 py-2 text-text transition-colors hover:border-text-mute"
                   >
-                    Повторить
+                    {t.search.retry}
                   </button>
                 </div>
               ) : loading && query.trim() ? (
                 <p className="p-5 text-sm text-text-dim">
-                  Загружаем поисковый индекс…
+                  {t.search.loading}
                 </p>
               ) : !query.trim() ? (
                 <div className="p-5">
                   <p className="text-sm leading-relaxed text-text-dim">
-                    Ищи по статьям, сценариям, чек-листам и словарю. Например:
+                    {t.search.examples}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {EXAMPLES.map((example) => (
@@ -298,12 +299,11 @@ export function SearchDialog() {
               ) : results.length === 0 ? (
                 <div className="p-5">
                   <p className="text-sm leading-relaxed text-text-dim">
-                    Ничего не нашлось. Попробуй короче: «2FA», «деньги»,
-                    «Steam» или «словарь».
+                    {t.search.notFound}
                   </p>
                 </div>
               ) : (
-                <ul id="search-results" role="listbox" aria-label="Результаты поиска">
+                <ul id="search-results" role="listbox" aria-label={t.search.found}>
                   {results.map(({ entry }, index) => (
                     <li
                       key={`${entry.href}-${entry.title}`}
@@ -316,8 +316,8 @@ export function SearchDialog() {
                         aria-selected={index === active}
                         onClick={() => closeDialog(false)}
                         onMouseEnter={() => setActive(index)}
-                          className={cn(
-                            'flex min-h-14 items-start gap-3 rounded-[var(--radius-ui)] border-b border-line px-4 py-3 transition-colors',
+                        className={cn(
+                          'flex min-h-14 items-start gap-3 rounded-[var(--radius-ui)] border-b border-line px-4 py-3 transition-colors',
                           index === active ? 'bg-surface-2' : 'bg-transparent',
                         )}
                       >
@@ -341,7 +341,7 @@ export function SearchDialog() {
 
             <div className="flex items-center justify-between gap-4 rounded-[var(--radius-ui)] border-t border-line px-4 py-2">
               <p className="mono-label text-text-dim">
-                ↑ ↓ — выбрать · Enter — открыть
+                {t.search.navigate}
               </p>
               <p className="mono-label hidden text-text-dim sm:block">Ctrl K</p>
             </div>

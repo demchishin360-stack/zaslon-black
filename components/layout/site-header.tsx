@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -8,6 +8,8 @@ import { cn } from '@/lib/cn'
 import { Container } from '@/components/ui/container'
 import { Wordmark } from '@/components/ui/wordmark'
 import { SearchDialog } from '@/components/search/search-dialog'
+import { LanguageMenu } from '@/components/i18n/language-menu'
+import { useI18n } from '@/components/i18n/language-provider'
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`)
@@ -15,12 +17,22 @@ function isActive(pathname: string, href: string) {
 
 export function SiteHeader() {
   const pathname = usePathname()
+  const { t } = useI18n()
   const [open, setOpen] = useState(false)
   const [headerVisible, setHeaderVisible] = useState(true)
   const lastScrollY = useRef(0)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
+
+  const navLabels: Record<string, string> = {
+    '/checklist': t.nav.start,
+    '/chto-delat': t.nav.scenarios,
+    '/ugrozy': t.nav.threats,
+    '/instrumenty': t.nav.tools,
+    '/test': t.nav.check,
+    '/slovar': t.nav.glossary,
+  }
 
   useEffect(() => {
     const onScroll = () => {
@@ -89,32 +101,33 @@ export function SiteHeader() {
         <Container className="flex h-16 items-center justify-between gap-4 px-5 md:px-10">
           <Link
             href="/"
-            className="flex items-center gap-2"
-            aria-label="Заслон — на главную"
+            className="flex min-w-0 items-center gap-2"
+            aria-label={t.header.homeAria}
           >
             <span aria-hidden="true" className="flex items-center gap-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-text" />
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-text" />
               <Wordmark text="ЗАСЛОН" />
             </span>
           </Link>
 
-          <nav aria-label="Основная навигация" className="hidden lg:flex items-center gap-2">
-            <ul className="flex items-center gap-2">
+          <nav aria-label={t.header.mainNav} className="hidden min-w-0 lg:flex items-center gap-2">
+            <ul className="flex items-center gap-1 xl:gap-2">
               {PRIMARY_NAV.map((item) => {
                 const active = isActive(pathname, item.href)
+                const label = navLabels[item.href] ?? item.label
                 return (
                   <li key={item.href}>
                     <Link
                       href={item.href}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'relative flex items-center rounded-full px-3 py-1.5 text-[0.9375rem] font-medium mono-label tracking-[0.12em] uppercase transition-all duration-200',
+                        'relative flex items-center whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.8125rem] font-medium mono-label tracking-[0.1em] uppercase transition-all duration-200 xl:px-3 xl:text-[0.9375rem] xl:tracking-[0.12em]',
                         active
                           ? 'bg-surface-2 text-text'
                           : 'text-text-dim hover:bg-surface-2 hover:text-text',
                       )}
                     >
-                      {item.label}
+                      {label}
                     </Link>
                   </li>
                 )
@@ -122,7 +135,10 @@ export function SiteHeader() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
+            <div className="hidden md:block">
+              <LanguageMenu />
+            </div>
             <SearchDialog />
 
             <button
@@ -131,6 +147,7 @@ export function SiteHeader() {
               onClick={() => setOpen(true)}
               aria-expanded={open}
               aria-controls="mobile-menu"
+              aria-label={t.header.openMenu}
               className="mono-label flex h-9 w-9 items-center justify-center rounded-full border border-text-mute px-0 text-text transition-all duration-200 hover:bg-surface-2 hover:border-text-mute lg:hidden"
             >
               <span className="text-xs font-medium">+</span>
@@ -144,7 +161,7 @@ export function SiteHeader() {
         id="mobile-menu"
         role="dialog"
         aria-modal="true"
-        aria-label="Меню сайта"
+        aria-label={t.header.menu}
         hidden={!open}
         className="fixed inset-0 z-50 flex flex-col bg-surface lg:hidden"
       >
@@ -161,6 +178,7 @@ export function SiteHeader() {
                 setOpen(false)
                 triggerRef.current?.focus()
               }}
+              aria-label={t.header.closeMenu}
               className="mono-label flex h-9 w-9 items-center justify-center rounded-full border border-text-mute px-0 text-text transition-all duration-200 hover:bg-surface-2 hover:border-text-mute"
             >
               <span className="text-xs font-medium">×</span>
@@ -168,11 +186,12 @@ export function SiteHeader() {
           </Container>
         </div>
 
-        <nav aria-label="Мобильная навигация" className="flex-1 overflow-y-auto">
+        <nav aria-label={t.header.mobileNav} className="flex-1 overflow-y-auto">
           <Container className="py-8 px-5 md:px-10">
             <ul className="space-y-2">
               {PRIMARY_NAV.map((item, index) => {
                 const active = isActive(pathname, item.href)
+                const label = navLabels[item.href] ?? item.label
                 return (
                   <li key={item.href}>
                     <Link
@@ -180,7 +199,7 @@ export function SiteHeader() {
                       aria-current={active ? 'page' : undefined}
                       onClick={() => setOpen(false)}
                       className={cn(
-                        'flex items-center gap-4 py-4 px-3 rounded-[var(--radius-card)] transition-all duration-200',
+                        'flex items-center gap-4 rounded-[var(--radius-card)] px-3 py-4 transition-all duration-200',
                         active
                           ? 'bg-surface-2 text-text'
                           : 'hover:bg-surface-2 hover:text-text',
@@ -195,19 +214,24 @@ export function SiteHeader() {
                           active ? 'text-text' : 'text-text-dim',
                         )}
                       >
-                        {item.label}
+                        {label}
                       </span>
                     </Link>
                   </li>
                 )
               })}
             </ul>
+
+            <div className="mt-8 border-t border-line pt-6">
+              <p className="mono-label mb-3 text-text-dim">{t.header.languages}</p>
+              <LanguageMenu align="left" />
+            </div>
           </Container>
         </nav>
 
         <Container className="mt-8 border-t border-line pt-6">
           <p className="text-sm leading-relaxed text-text-dim">
-            Ни аккаунтов, ни трекеров. Всё работает в твоём браузере.
+            {t.common.menuNote}
           </p>
         </Container>
       </div>

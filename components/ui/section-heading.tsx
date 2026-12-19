@@ -15,8 +15,7 @@ export function SectionHeading({
   description?: string
   href?: string
   linkLabel?: string
-  children?: ReactNode
-}) {
+  children?: ReactNode }) {
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
       <div>

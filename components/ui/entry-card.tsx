@@ -15,19 +15,16 @@ export function EntryCard({
   label: string
   title: string
   description: string
-  /** справа внизу: время чтения или пометка «скоро» */
   meta?: string
-  /** 2 — если карточки идут сразу после h1, без промежуточного заголовка секции */
   headingLevel?: 2 | 3
-  className?: string
-}) {
+  className?: string }) {
   const Heading = headingLevel === 3 ? 'h3' : 'h2'
 
   return (
     <Link
       href={href}
       className={cn(
-        'group flex h-full flex-col rounded-[var(--radius-ui)] border border-line bg-surface p-6 transition-colors duration-150 hover:border-text-mute hover:bg-surface-2',
+        'group flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-surface-2 p-5 transition-all hover:border-text-mute hover:bg-surface-2/80',
         className,
       )}
     >
@@ -41,7 +38,7 @@ export function EntryCard({
       <span className="mono-label mt-6 flex items-center justify-between gap-3 text-text-dim">
         <span
           aria-hidden="true"
-          className="text-text-mute transition-colors group-hover:text-text-dim"
+          className="text-text-mute transition-all group-hover:text-text-dim"
         >
           →
         </span>

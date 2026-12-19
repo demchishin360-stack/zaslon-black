@@ -1,19 +1,24 @@
 @import 'tailwindcss';
 
-/* Токены дизайн-системы из docs/03-design.md */
+/* Nothing UI Style — токены из https://isdou.github.io/nothing-ui-style/demo.html */
 @theme {
-  --color-bg: #060606;
-  --color-surface: #0c0c0c;
-  --color-surface-2: #111111;
-  --color-line: #1e1e1e;
-  --color-text: #ededed;
-  --color-text-dim: #9a9a9a;
-  --color-text-mute: #6b6b6b;
-  --color-accent: #ededed;
-  --color-accent-dim: #c9c9c9;
-  --color-danger: #9a9a9a;
-  --color-warn: #9a9a9a;
-  --color-ok: #9a9a9a;
+  /* 7-step monochrome scale */
+  --color-bg: #000000;
+  --color-surface: #0E0E0E;
+  --color-surface-2: #1A1A1A;
+  --color-line: #2A2A2A;
+  --color-text: #F2F2F2;
+  --color-text-dim: #8C8C8C;
+  --color-text-mute: #4A4A4A;
+
+  /* One live red */
+  --color-accent: #D71921;
+  --color-accent-subtle: rgba(215, 25, 33, 0.15);
+
+  /* Data status (только на значениях, никогда на фонах/метках) */
+  --color-success: #4A9E5C;
+  --color-warning: #D4A843;
+  --color-interactive: #5B9BF6;
 
   --font-sans:
     var(--font-inter-cyr), var(--font-inter-lat), 'Helvetica Neue', Arial,
@@ -23,8 +28,17 @@
     monospace;
 
   --spacing: 0.25rem;
-  --radius-ui: 24px;
+  --radius-panel: 28px;
+  --radius-card: 24px;
+  --radius-card-compact: 16px;
+  --radius-item: 14px;
+  --radius-tech: 6px;
   --radius-pill: 9999px;
+
+  /* Motion — Glide, нулевой переброс */
+  --ease-glide: cubic-bezier(0.25, 1, 0.5, 1);
+  --duration-base: 350ms;
+  --duration-fast: 140ms;
 }
 
 @layer base {
@@ -46,10 +60,16 @@
     color: var(--color-text);
     font-family: var(--font-sans);
     font-size: 1rem;
-    line-height: 1.65;
+    line-height: 1.6;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+  }
+
+  /* Dot grid canvas — сигнатура Nothing UI */
+  body.glyph-dot-grid {
+    background-image: radial-gradient(circle, var(--color-line) 1px, transparent 1px);
+    background-size: 14px 14px;
   }
 
   main {
@@ -100,10 +120,10 @@
 @layer components {
   .mono-label {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 400;
-    line-height: 1.5;
-    letter-spacing: 0.08em;
+    line-height: 1;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
   }
 
@@ -130,8 +150,18 @@
 
   .lead-text {
     font-size: clamp(1.0625rem, 1.2vw, 1.125rem);
-    line-height: 1.65;
+    line-height: 1.6;
     color: var(--color-text-dim);
+  }
+
+  .glyph-num {
+    font-family: var(--font-mono);
+    font-size: clamp(28px, 4vw, 56px);
+    font-weight: 700;
+    line-height: 0.85;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
   }
 
   .link-underline {
@@ -139,7 +169,8 @@
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
     text-decoration-color: var(--color-text-mute);
-    transition: text-decoration-color 150ms ease, color 150ms ease;
+    transition: text-decoration-color var(--duration-fast) var(--ease-glide),
+      color var(--duration-fast) var(--ease-glide);
   }
 
   .link-underline:hover {
@@ -147,14 +178,12 @@
     text-decoration-color: var(--color-text-dim);
   }
 
-  /* Плавные переходы для всех интерактивных элементов */
   .transition-all {
     transition-property: all;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    transition-duration: 200ms;
+    transition-timing-function: var(--ease-glide);
+    transition-duration: var(--duration-base);
   }
 
-  /* Стили для плавной навигации по страницам */
   [data-nprogress] {
     position: fixed;
     top: 0;
@@ -168,18 +197,16 @@
     z-index: 50;
   }
 
-  /* Мягкие фокус-состояния */
   :focus-visible {
     outline: 1px solid var(--color-text-mute);
     outline-offset: 2px;
-    transition-outline: 200ms ease;
+    transition: outline-color var(--duration-base) var(--ease-glide);
   }
 
-  /* Текстовая колонка статей: 720px, выравнивание влево */
   .prose-zaslon {
     max-width: 720px;
     font-size: 1.0625rem;
-    line-height: 1.65;
+    line-height: 1.6;
   }
 
   .prose-zaslon > * + * {

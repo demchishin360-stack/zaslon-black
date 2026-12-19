@@ -4,9 +4,9 @@ import { cn } from '@/lib/cn'
 type Variant = 'note' | 'danger' | 'neutral'
 
 const variants: Record<Variant, { box: string; label: string }> = {
-  note: { box: 'rounded-[var(--radius-ui)] border-l-2 border-line bg-surface', label: 'text-text' },
-  danger: { box: 'rounded-[var(--radius-ui)] border-l-2 border-line bg-surface', label: 'text-text-dim' },
-  neutral: { box: 'rounded-[var(--radius-ui)] border-l-2 border-line bg-surface', label: 'text-text-dim' },
+  note: { box: 'rounded-[var(--radius-panel)] border border-line bg-surface p-5', label: 'text-text' },
+  danger: { box: 'rounded-[var(--radius-panel)] border border-line bg-surface p-5', label: 'text-accent' },
+  neutral: { box: 'rounded-[var(--radius-panel)] border border-line bg-surface p-5', label: 'text-text-dim' },
 }
 
 export function Callout({
@@ -18,10 +18,9 @@ export function Callout({
   children: ReactNode
   label?: string
   variant?: Variant
-  className?: string
-}) {
+  className?: string }) {
   return (
-    <div className={cn('rounded-[var(--radius-ui)] p-6', variants[variant].box, className)}>
+    <div className={cn('p-5', variants[variant].box, className)}>
       {label ? (
         <p className={cn('mono-label mb-3', variants[variant].label)}>{label}</p>
       ) : null}

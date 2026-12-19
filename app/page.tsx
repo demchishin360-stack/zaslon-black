@@ -54,10 +54,13 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={websiteLd} />
-      <section className="rounded-[var(--radius-ui)] border-b border-line">
-        <Container className="py-16 md:py-24">
-          <MonoLabel>Личная кибербезопасность</MonoLabel>
-          <h1 className="display-1 mt-6 max-w-[860px] text-text">
+      <section className="rounded-[var(--radius-panel)] border border-line bg-surface">
+        <Container className="py-12 md:py-18">
+          <div className="flex items-center gap-2 mb-8">
+            <span className="h-1.5 w-1.5 rounded-full bg-text" />
+            <MonoLabel className="text-text">Личная кибербезопасность</MonoLabel>
+          </div>
+          <h1 className="display-1 mt-4 max-w-[860px] text-text">
             Понятно, что делать, если тебя взломали
           </h1>
           <p className="lead-text mt-6 max-w-[620px]">
@@ -67,10 +70,10 @@ export default function HomePage() {
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Button href="/chto-delat" size="lg">
+            <Button href="/chto-delat" size="lg" variant="primary">
               Со мной уже случилось
             </Button>
-            <Button href="/checklist" variant="secondary" size="lg">
+            <Button href="/checklist" size="lg" variant="secondary">
               Хочу защититься заранее
             </Button>
           </div>
@@ -81,8 +84,8 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section className="rounded-[var(--radius-ui)] border-b border-line">
-        <Container className="py-16 md:py-24">
+      <section className="rounded-[var(--radius-panel)] border border-line bg-surface">
+        <Container className="py-12 md:py-18">
           <SectionHeading
             label="Начать"
             title="С чего начать за 15 минут"
@@ -104,13 +107,13 @@ export default function HomePage() {
                 {item.note}
               </Step>
             ))}
-            <div className="rounded-[var(--radius-ui)] border-t border-line" />
+            <div className="rounded-[var(--radius-card)] border-t border-line" />
           </div>
         </Container>
       </section>
 
-      <section className="rounded-[var(--radius-ui)] border-b border-line">
-        <Container className="py-16 md:py-24">
+      <section className="rounded-[var(--radius-panel)] border border-line bg-surface">
+        <Container className="py-12 md:py-18">
           <SectionHeading
             label="Угрозы"
             title="Что чаще всего приводит к угону"
@@ -133,8 +136,8 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section className="rounded-[var(--radius-ui)] border-b border-line">
-        <Container className="py-16 md:py-24">
+      <section className="rounded-[var(--radius-panel)] border border-line bg-surface">
+        <Container className="py-12 md:py-18">
           <SectionHeading
             label="Инструменты"
             title="Проверить, что уже включено"
@@ -142,9 +145,9 @@ export default function HomePage() {
           />
 
           <div className="grid gap-4 md:grid-cols-2">
-            <div className="rounded-[var(--radius-ui)] border border-line bg-surface p-6">
+            <div className="rounded-[var(--radius-card)] border border-line bg-surface-2 p-5">
               <MonoLabel tone="dim">Проверка</MonoLabel>
-              <h3 className="heading-3 mt-4">
+              <h3 className="heading-3 mt-4 text-text">
                 Насколько ты защищён — квиз на 3 минуты
               </h3>
               <p className="mt-2 text-[0.9375rem] leading-[1.6] text-text-dim">
@@ -156,9 +159,9 @@ export default function HomePage() {
               </Button>
             </div>
 
-            <div className="rounded-[var(--radius-ui)] border border-line bg-surface p-6">
+            <div className="rounded-[var(--radius-card)] border border-line bg-surface-2 p-5">
               <MonoLabel tone="dim">Словарь</MonoLabel>
-              <h3 className="heading-3 mt-4">
+              <h3 className="heading-3 mt-4 text-text">
                 Что такое стилер, 2FA и SIM-swap
               </h3>
               <p className="mt-2 text-[0.9375rem] leading-[1.6] text-text-dim">
@@ -173,8 +176,8 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section className="rounded-[var(--radius-ui)] border-b border-line">
-        <Container className="py-16 md:py-24">
+      <section className="rounded-[var(--radius-panel)] border border-line bg-surface">
+        <Container className="py-12 md:py-18">
           <SectionHeading label="Обновления" title="Свежие материалы" />
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -202,8 +205,8 @@ export default function HomePage() {
       </section>
 
       <section>
-        <Container className="py-16 md:py-24">
-          <div className="rounded-[var(--radius-ui)] border border-line bg-surface p-6 md:p-8">
+        <Container className="py-12 md:py-18">
+          <div className="rounded-[var(--radius-panel)] border border-line bg-surface p-5 md:p-7">
             <MonoLabel className="text-text">Доверие</MonoLabel>
             <p className="mt-4 max-w-[720px] text-xl font-semibold leading-snug tracking-[-0.01em] md:text-2xl">
               Ни аккаунтов, ни трекеров, ни рекламы. Всё работает в твоём

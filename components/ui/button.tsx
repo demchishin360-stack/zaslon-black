@@ -6,11 +6,11 @@ type Variant = 'primary' | 'secondary'
 type Size = 'md' | 'lg'
 
 const base =
-  'inline-flex items-center justify-center gap-2 text-center font-semibold transition-colors duration-150 rounded-full disabled:cursor-not-allowed disabled:opacity-50'
+  'inline-flex items-center justify-center gap-2 text-center font-semibold transition-all duration-150 rounded-full disabled:cursor-not-allowed disabled:opacity-50'
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-text text-bg hover:bg-surface-2',
-  secondary: 'border border-line bg-transparent text-text hover:border-text-mute',
+  primary: 'bg-accent text-white hover:bg-accent/90',
+  secondary: 'bg-surface-2 border border-transparent text-text hover:border-line hover:bg-surface-2/80',
 }
 
 const sizes: Record<Size, string> = {
@@ -38,7 +38,7 @@ type PlainButtonProps = CommonProps & {
 
 export function Button(props: LinkButtonProps | PlainButtonProps) {
   const { variant = 'primary', size = 'md', className, children } = props
-  const classes = cn(base, variants[variant], sizes[size], className)
+  const classes = cn(base, variants[variant], sizes[size], className, 'mono-label tracking-[0.12em] uppercase')
 
   if (props.href !== undefined) {
     const { href, variant: _v, size: _s, className: _c, children: _ch, ...rest } = props

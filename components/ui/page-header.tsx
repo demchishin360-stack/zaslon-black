@@ -13,11 +13,10 @@ export function PageHeader({
   title: string
   lead?: string
   children?: ReactNode
-  meta?: ReactNode
-}) {
+  meta?: ReactNode }) {
   return (
-    <header className="rounded-[var(--radius-ui)] border-b border-line">
-      <Container className="py-12 md:py-16">
+    <header className="rounded-[var(--radius-panel)] border border-line bg-surface">
+      <Container className="py-10 md:py-14">
         {eyebrow ? <MonoLabel>{eyebrow}</MonoLabel> : null}
         <h1 className="display-1 mt-4 max-w-[900px] text-text">{title}</h1>
         {lead ? <p className="lead-text mt-6 max-w-[640px]">{lead}</p> : null}

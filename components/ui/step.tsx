@@ -12,12 +12,11 @@ export function Step({
   title: string
   children?: ReactNode
   meta?: ReactNode
-  className?: string
-}) {
+  className?: string }) {
   return (
     <div
       className={cn(
-        'grid grid-cols-[40px_1fr] gap-x-4 rounded-[var(--radius-ui)] border-t border-line py-5 md:grid-cols-[56px_1fr]',
+        'grid grid-cols-[40px_1fr] gap-x-4 rounded-[var(--radius-card)] border-t border-line py-5 md:grid-cols-[56px_1fr]',
         className,
       )}
     >

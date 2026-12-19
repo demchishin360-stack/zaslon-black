@@ -8,13 +8,13 @@ export function Card({
 }: {
   children: ReactNode
   className?: string
-  interactive?: boolean
-}) {
+  interactive?: boolean }) {
   return (
     <div
       className={cn(
-        'rounded-[var(--radius-ui)] border border-line bg-surface p-6',
-        interactive && 'transition-colors duration-150 hover:border-text-mute hover:bg-surface-2',
+        'rounded-[var(--radius-card)] border border-line bg-surface-2 p-5',
+        interactive &&
+          'transition-all hover:border-text-mute hover:bg-surface-2/80',
         className,
       )}
     >

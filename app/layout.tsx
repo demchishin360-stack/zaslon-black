@@ -118,7 +118,7 @@ export default function RootLayout({
       lang="ru"
       className={`${interCyr.variable} ${interLat.variable} ${monoCyr.variable} ${monoLat.variable}`}
     >
-      <body className="min-h-dvh bg-bg font-sans text-text antialiased">
+      <body className="min-h-dvh glyph-dot-grid font-sans text-text antialiased">
         <SkipLink />
         <SiteHeader />
         <main id="main">{children}</main>

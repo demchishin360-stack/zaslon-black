@@ -82,7 +82,7 @@ export function SiteHeader() {
     <>
       <header
         className={cn(
-          'fixed top-0 z-40 left-0 right-0 border-b border-line bg-bg transition-transform duration-300 ease-out',
+          'fixed top-0 z-40 left-0 right-0 border-b border-line bg-surface transition-transform duration-300 ease-out',
           headerVisible ? 'translate-y-0' : '-translate-y-full',
         )}
       >
@@ -93,11 +93,12 @@ export function SiteHeader() {
             aria-label="Заслон — на главную"
           >
             <span aria-hidden="true" className="flex items-center gap-1">
+              <span className="h-1.5 w-1.5 rounded-full bg-text" />
               <Wordmark text="ЗАСЛОН" />
             </span>
           </Link>
 
-          <nav aria-label="Основная навигация" className="hidden lg:flex items-center gap-3">
+          <nav aria-label="Основная навигация" className="hidden lg:flex items-center gap-2">
             <ul className="flex items-center gap-2">
               {PRIMARY_NAV.map((item) => {
                 const active = isActive(pathname, item.href)
@@ -107,10 +108,10 @@ export function SiteHeader() {
                       href={item.href}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'relative flex items-center rounded-[var(--radius-ui)] px-3 py-1.5 text-[0.9375rem] font-medium transition-all duration-200',
+                        'relative flex items-center rounded-full px-3 py-1.5 text-[0.9375rem] font-medium mono-label tracking-[0.12em] uppercase transition-all duration-200',
                         active
-                          ? 'bg-surface text-text'
-                          : 'text-text-dim hover:bg-surface hover:text-text',
+                          ? 'bg-surface-2 text-text'
+                          : 'text-text-dim hover:bg-surface-2 hover:text-text',
                       )}
                     >
                       {item.label}
@@ -145,11 +146,12 @@ export function SiteHeader() {
         aria-modal="true"
         aria-label="Меню сайта"
         hidden={!open}
-        className="fixed inset-0 z-50 flex flex-col bg-bg lg:hidden"
+        className="fixed inset-0 z-50 flex flex-col bg-surface lg:hidden"
       >
         <div className="border-b border-line">
           <Container className="flex h-16 items-center justify-between">
             <span aria-hidden="true" className="flex items-center gap-1">
+              <span className="h-1.5 w-1.5 rounded-full bg-text" />
               <Wordmark text="ЗАСЛОН" />
             </span>
             <button
@@ -178,10 +180,10 @@ export function SiteHeader() {
                       aria-current={active ? 'page' : undefined}
                       onClick={() => setOpen(false)}
                       className={cn(
-                        'flex items-center gap-4 py-4 px-3 rounded-[var(--radius-ui)] transition-all duration-200',
+                        'flex items-center gap-4 py-4 px-3 rounded-[var(--radius-card)] transition-all duration-200',
                         active
-                          ? 'bg-surface text-text'
-                          : 'hover:bg-surface hover:text-text',
+                          ? 'bg-surface-2 text-text'
+                          : 'hover:bg-surface-2 hover:text-text',
                       )}
                     >
                       <span className="mono-label w-8 shrink-0 text-text-dim">
